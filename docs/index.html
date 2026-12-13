@@ -387,6 +387,143 @@ footer a:hover { text-decoration: underline; }
   border-radius: 0 6px 6px 0;
 }
 </style>
+<style id="portfolio-theme">
+:root {
+  --bg: #000000; --bg-soft: #0a0a0a; --bg-code: #141414;
+  --border: #222222; --text: #ffffff; --text-soft: #999999;
+  --accent: #ffffff; --accent-l: #cccccc;
+  --blue: #bbbbbb; --green: #ffffff;
+  --yellow-bg: #0a0a0a; --blue-bg: #0a0a0a;
+  --green-bg: #0a0a0a; --red-bg: #0a0a0a;
+  --max-w: 1040px; --muted: #666666;
+}
+html { font-size: 16px; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  background: #000000; color: #ffffff; line-height: 1.65;
+}
+::selection { background: #ffffff; color: #000000; }
+a { color: inherit; }
+
+nav {
+  background: rgba(0, 0, 0, 0.9);
+  border-bottom-color: var(--border);
+}
+.nav-brand { color: #ffffff; font-weight: 700; }
+.nav-links a {
+  color: var(--text-soft); font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.nav-links a:hover { color: #ffffff; }
+
+#hero { max-width: var(--max-w); padding: 8rem 1.5rem 4rem; }
+.hero-kana {
+  font-size: 0.7rem; letter-spacing: 0.38em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 1.5rem;
+}
+.hero-tag {
+  background: #0a0a0a; color: #ffffff; border: 1px solid var(--border);
+  border-radius: 2rem; font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.66rem; font-weight: 500; letter-spacing: 0.12em;
+}
+.hero-title {
+  font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700;
+  letter-spacing: -0.04em; color: #ffffff;
+}
+.hero-sub { color: var(--text-soft); font-size: 1rem; max-width: 680px; }
+.hero-meta { color: var(--muted); font-size: 0.8rem; }
+.hero-meta a { color: #ffffff; text-decoration-color: #333333; }
+.hero-meta a:hover { color: #cccccc; text-decoration-color: #cccccc; }
+.hero-stats {
+  display: flex; gap: 3rem; justify-content: center;
+  flex-wrap: wrap; margin: 2.2rem 0 2rem;
+}
+.stat { text-align: center; }
+.stat-num {
+  display: block; font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.5rem; font-weight: 600; line-height: 1.1; color: #ffffff;
+}
+.stat-label {
+  display: block; margin-top: 0.35rem; font-size: 0.66rem;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+}
+
+main { max-width: var(--max-w); padding-top: 1rem; }
+.section-label {
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.66rem;
+  letter-spacing: 0.16em; color: var(--muted);
+}
+.section-label::before { content: '> '; color: #444444; }
+h2 { font-size: 1.45rem; font-weight: 600; letter-spacing: -0.02em; color: #ffffff; }
+h2::after {
+  content: ''; display: block; width: 40px; height: 1px;
+  background: #333333; margin-top: 0.8rem;
+}
+
+.papers { gap: 14px; }
+.paper-card {
+  background: #0a0a0a; border-color: var(--border);
+  border-radius: 8px; padding: 1.35rem 1.5rem;
+}
+.paper-card:hover {
+  border-color: #444444; transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+.paper-num, .paper-version, .paper-readtime {
+  color: var(--muted); font-family: 'IBM Plex Mono', monospace;
+}
+.paper-title { color: #ffffff; font-weight: 600; }
+.paper-abstract { color: var(--text-soft); }
+.paper-stats { border-top-color: var(--border); }
+.paper-stat-num { color: #ffffff; }
+.paper-stat-num.good { color: #ffffff; }
+.paper-stat-num.warn { color: #999999; }
+.paper-stat-num.info { color: #bbbbbb; }
+.paper-stat-label { color: var(--muted); }
+.paper-card.visited::before { background: #ffffff; }
+.paper-card.visited .paper-num::after { color: #999999; }
+
+.thread {
+  background: #0a0a0a; border-color: var(--border); border-radius: 8px;
+}
+.thread-tag {
+  color: #999999; font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.66rem; letter-spacing: 0.12em;
+}
+.thread strong { color: #ffffff; }
+.badge, .badge.published, .badge.draft, .badge.theory {
+  color: #ffffff; background: #0a0a0a; border-color: #333333;
+}
+.note { background: #0a0a0a; border-left-color: #444444; }
+
+footer { border-top-color: var(--border); color: var(--muted); }
+footer a { color: #ffffff; text-decoration-color: #333333; }
+footer a:hover { color: #cccccc; text-decoration-color: #cccccc; }
+#to-top { background: #ffffff; color: #000000; box-shadow: 0 4px 14px rgba(0,0,0,0.5); }
+#to-top:hover { background: #cccccc; }
+.paper-card:focus-visible { outline-color: #ffffff; border-color: #ffffff; }
+.kbd-hint kbd { background: #0a0a0a; border-color: var(--border); color: #ffffff; }
+
+.about-col { background: #0a0a0a; border-color: var(--border); }
+.about-h {
+  color: #ffffff; font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem; letter-spacing: 0.14em;
+}
+.about-col p { color: var(--text-soft); }
+
+.tabs { border-bottom-color: var(--border); }
+.tab-btn { color: var(--text-soft); }
+.tab-btn:hover { color: #ffffff; }
+.tab-btn.active { color: #ffffff; border-bottom-color: #ffffff; }
+.tab-btn .count { color: var(--muted); }
+.tab-blurb { background: #0a0a0a; border-left-color: #444444; }
+
+@media (max-width: 640px) {
+  .hero-stats { gap: 1.6rem; }
+  .nav-links { gap: 0.9rem; }
+  .nav-links a { font-size: 0.7rem; }
+}
+</style>
 </head>
 <body>
 
@@ -402,6 +539,7 @@ footer a:hover { text-decoration: underline; }
 </nav>
 
 <header id="hero">
+  <div class="hero-kana">慰めのため</div>
   <div class="hero-tag">16 Papers + Foundation &middot; May 2026 &middot; 16/16 at 100%</div>
   <h1 class="hero-title">Geometry-aware inference for large language models.</h1>
   <p class="hero-sub">
@@ -410,6 +548,11 @@ footer a:hover { text-decoration: underline; }
     control, and adaptive intelligence. Paper XVI: the geometric jury, a universal
     aggregation principle with a complete theorem foundation.
   </p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">16</span><span class="stat-label">Papers</span></div>
+    <div class="stat"><span class="stat-num">85</span><span class="stat-label">Verification tests</span></div>
+    <div class="stat"><span class="stat-num">14/14</span><span class="stat-label">External checks</span></div>
+  </div>
   <p class="hero-meta">
     By William Ken Ohara Stewart (NagusameCS) &middot;
     2026 &middot;
@@ -684,7 +827,7 @@ footer a:hover { text-decoration: underline; }
   <hr style="margin:1.5rem 0;border-color:var(--border)">
 
   <div class="thread">
-    <div class="thread-row"><span class="thread-tag" style="background:var(--green-bg);color:var(--green);border-color:var(--green)">Advanced XI&ndash;XV</span><span>The k-Manifold Living-Model Stack. Universal Geodesic Taxonomy, Native Geodesic Training, Safe OGD, Behavioral Snipe, and COG+TEH --- forming the complete HyperTensor framework for living, self-improving language models. 96% complete; only H100-bound scaling gaps remain.</span></div>
+    <div class="thread-row"><span class="thread-tag" style="background:var(--bg-soft);color:var(--text-soft);border-color:var(--border)">Advanced XI&ndash;XV</span><span>The k-Manifold Living-Model Stack. Universal Geodesic Taxonomy, Native Geodesic Training, Safe OGD, Behavioral Snipe, and COG+TEH --- forming the complete HyperTensor framework for living, self-improving language models. 96% complete; only H100-bound scaling gaps remain.</span></div>
   </div>
 
   <div class="papers">
