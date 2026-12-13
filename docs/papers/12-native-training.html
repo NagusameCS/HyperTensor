@@ -142,7 +142,7 @@ B.data = Q</code></pre>
 <section id="analytic-k">
 <h2>4. Analytic k* via AttnRes Phase Transition</h2>
 <p>The AttnRes phase transition (Paper III / C) reveals that GRC throughput peaks at $k/d \approx 0.45$. This sweet spot is an algebraic invariant determined by GPU L2 cache size: $k^* = \mathrm{L2\_MB} \times 42.7$. For Native Geodesic Training, the same invariant applies: the compression rank that maximises throughput while preserving quality is the same $k^*$ predicted by L2 cache residency.</p>
-<p>This insight, transferred from the Riemann Hypothesis research (Papers XVI&ndash;XVIII), eliminates trial-and-error $k$-selection. For any GPU, the optimal compression rank is computable from the L2 cache size alone.</p>
+<p>This insight eliminates trial-and-error $k$-selection. For any GPU, the optimal compression rank is computable from the L2 cache size alone.</p>
 
 
 </section>

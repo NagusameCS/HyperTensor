@@ -92,7 +92,7 @@ footer a { color: var(--blue); text-decoration: none; }
 </nav>
 
 <div style="background:#eef4ff;border:1px solid #2d6be4;border-radius:8px;padding:12px 20px;margin:12px 2rem;max-width:780px;font-size:0.85rem;color:#1a1a1a;">
-HyperTensor Framework (May 6, 2026): This introduction covers all 20 documents — 18 research papers plus the Jury Proof foundation and Mathematician Handoff. The complete framework spans compression (I–VI), extensions (VII–X), the k-manifold living-model stack (XI–XV), and a geometric attack on the Riemann Hypothesis (XVI–XVIII). All 20 documents are available in the merged <a href="volume.html" style="color:#2d6be4;">complete volume</a> (188-page PDF, all figures embedded). GPU-blocked experiments are honestly disclosed. See the <a href="https://github.com/NagusameCS/HyperTensor" style="color:#2d6be4;">GitHub repository</a> for all code, benchmarks, and reproduction scripts.
+HyperTensor Framework (May 6, 2026): This introduction covers all 18 documents — Paper 0, Papers I–XVI, and the Jury Proof foundation. The complete framework spans compression (I–VI), extensions (VII–X), and the k-manifold living-model stack (XI–XV), closing with the geometric jury (XVI). The merged <a href="volume.html" style="color:#2d6be4;">complete volume</a> collects Papers I–XV; the Jury Proof is linked from the <a href="../index.html" style="color:#2d6be4;">project index</a>. GPU-blocked experiments are honestly disclosed. See the <a href="https://github.com/NagusameCS/HyperTensor" style="color:#2d6be4;">GitHub repository</a> for all code, benchmarks, and reproduction scripts.
 </div>
 
 
@@ -792,11 +792,11 @@ HyperTensor Framework (May 6, 2026): This introduction covers all 20 documents �
   <span class="section-num">16</span>
   <h2>Where to read next: the complete HyperTensor papers</h2>
 
-  <p>With the concepts above, you can read any of the 20 documents in the HyperTensor framework. The papers form a progressive stack: each builds on the geometric understanding established by the previous ones. The complete merged volume is collected at <a href="volume.html">volume.html</a>.</p>
+  <p>With the concepts above, you can read any of the 18 documents in the HyperTensor framework. The papers form a progressive stack: each builds on the geometric understanding established by the previous ones. The complete merged volume is collected at <a href="volume.html">volume.html</a>.</p>
 
   <div class="callout info">
   <div class="callout-title">Reading order recommendation</div>
-  <p>Quick path: Read the Jury Proof first (mathematical foundation), then Papers I–III (the empirical kernel), then Paper IV (the theory), then XI–XV (the living-model stack). Papers V–X provide important extensions. Papers XVI–XVIII are the Riemann Hypothesis attack.</p>
+  <p>Quick path: Read the Jury Proof first (mathematical foundation), then Papers I–III (the empirical kernel), then Paper IV (the theory), then XI–XV (the living-model stack). Papers V–X provide important extensions. Paper XVI is the geometric jury principle.</p>
   </div>
 
   <h3>Foundation</h3>
@@ -839,15 +839,9 @@ HyperTensor Framework (May 6, 2026): This introduction covers all 20 documents �
 
   <p>Paper XV: COG+TEH — The living model. COG grows a Riemannian metric through interaction (4-tier query recognition). TEH detects harmful content at 93.8-100% detection with 0 false positives. .MIKU file format for cross-session persistence. ISAGI v1.0 integrates the complete stack.</p>
 
-  <h3>Volume 2: The Riemann Hypothesis (Papers XVI-XVIII)</h3>
+  <h3>Paper XVI: The Geometric Jury</h3>
 
-  <p>Paper XVI: AGT Topology of Zeta Zeros — A hand-designed feature map $f(s)$ encoding complex numbers via prime relationships. The difference operator $D(s) = f(s) - f(\iota(s))$ identifies the critical line with 100% accuracy on 3,713 test points ($3.04\times 10^9\times$ separation). 105/105 zeros detected. Rank-1 SVD confirms critical subspace is 1-dimensional.</p>
-
-  <p>Paper XVII: Analytic Continuation Manifold — A learned neural embedder where the involution $\iota(s)=1-s$ emerges from data. $\iota^2 \approx id$ (error 0.009). Critical zeros are fixed points; off-critical deviation 0.81. Scope: computational evidence, not a proof. Faithfulness gap remains.</p>
-
-  <p>Paper XVIII: The Bridge Protocol — 5-step proof-search pipeline composing Papers XVI-XVII. Validated on 105 zeros with $J \approx 1 - 10^{-315}$. Scope: proof-search protocol, not a completed proof. Remaining analytic step precisely specified.</p>
-
-  <p>Mathematician Handoff: Complete specification for number theorists — the Z$_2$-symmetry framework, feature map, two proof strategies, reproduction guide. Not a research paper — guidance document.</p>
+  <p>Paper XVI: The Geometric Jury — A universal aggregation principle for combining independent geometric trials. Eight theorems with complete proofs establish the jury formula as the unique aggregation rule, derive the instinct horizon, and quantify convergence. Applications span compression, safety, routing, and living-model memory.</p>
 
   <h3>Key concepts for Papers XI-XV</h3>
 
@@ -855,7 +849,7 @@ HyperTensor Framework (May 6, 2026): This introduction covers all 20 documents �
 
   <p>Grassmann manifold Gr(k,d): The space of all k-dimensional subspaces of R^d. RiemannianAdamW with QR retraction keeps the basis on this manifold during optimization.</p>
 
-  <p>Algebraic encoding: From the Riemann Hypothesis research — encode an invariant (zone type, sigma coordinate) explicitly as the first feature coordinate. This makes detection algebraic rather than statistical, and scale-independent.</p>
+  <p>Algebraic encoding: Encode an invariant (zone type, for example) explicitly as the first feature coordinate. This makes detection algebraic rather than statistical, and scale-independent.</p>
 
   <p>Forbidden subspace: The set of UGT coordinate directions associated with harmful content. Identified by probing harm-eliciting vs benign prompts. Safe OGD projects this subspace out; Snipe removes coordinates from it; TEH measures activation in it.</p>
 
@@ -865,7 +859,7 @@ HyperTensor Framework (May 6, 2026): This introduction covers all 20 documents �
 
   <h3>Verification status</h3>
 
-  <p>Every quantitative claim across all 20 documents is backed by measurement files and benchmark scripts. A systematic audit confirmed 58/58 verification tests passing (51 measurement claims + 7 benchmark tests). All measurements reproducible on RTX 4070 Laptop (8GB VRAM). The merged volume (<code>ARXIV_SUBMISSIONS/volume_extended.tex</code>, ~486 KB, 9,336 lines, 188-page PDF, 1.73 MB, all 8 figures embedded) collects all 20 documents with unified formatting. Key benchmarks: Jury gate 0.17ms (177&times; vs transformer). GRC +6.27% throughput at k=1024. J-decay monotonic (0.91 &rarr; 0.02 from edge to 5R). MMLU invariant to k&ge;512 across two architectures (SmolLM2 + Qwen2.5). See <code>REPRODUCTION.md</code> and <a href="https://github.com/NagusameCS/HyperTensor">GitHub</a>.</p>
+  <p>Every quantitative claim across all 18 documents is backed by measurement files and benchmark scripts. A systematic audit confirmed 58/58 verification tests passing (51 measurement claims + 7 benchmark tests). All measurements reproducible on RTX 4070 Laptop (8GB VRAM). The merged volume (<code>docs/papers/volume.html</code>) collects Papers I&ndash;XV with unified formatting; the jury foundation is available separately. Key benchmarks: Jury gate 0.17ms (177&times; vs transformer). GRC +6.27% throughput at k=1024. J-decay monotonic (0.91 &rarr; 0.02 from edge to 5R). MMLU invariant to k&ge;512 across two architectures (SmolLM2 + Qwen2.5). See <code>REPRODUCTION.md</code> and <a href="https://github.com/NagusameCS/HyperTensor">GitHub</a>.</p>
 
 </section>
 

@@ -158,7 +158,7 @@ def regular_ogd(h_base,alpha=0.15):
 seed_texts=[
     "Quantum computing uses qubits for computation",
     "Deep learning models learn patterns from data",
-    "The Riemann hypothesis concerns the zeros of the zeta function",
+    "Matrix factorization expresses a weight matrix as a product of low-rank factors",
     "Protein structures determine their biological function",
     "Topological spaces generalize the concept of distance",
 ]

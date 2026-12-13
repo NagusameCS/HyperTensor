@@ -79,7 +79,7 @@
 \maketitle
 
 \begin{abstract}
-We present a mathematical foundation for the geometric jury principle that underpins the HyperTensor framework (Papers I--XVIII). The jury is an aggregation mechanism operating on trajectories in a Riemannian feature manifold. We establish: (1) the jury confidence formula
+We present a mathematical foundation for the geometric jury principle that underpins the HyperTensor framework (Papers I--XVI). The jury is an aggregation mechanism operating on trajectories in a Riemannian feature manifold. We establish: (1) the jury confidence formula
 $J = 1 - (1-c_1)(1-c_2)\cdots(1-c_N)$
 is the Noisy-OR aggregation (Pearl 1988, \S4.3.2) under the assumption of independent per-trajectory errors. We identify the regime in which this form is appropriate for geodesic trajectory aggregation. Contrastive routing via weighted similarity voting is superior to centroid-based routing when class centroids overlap (cosine similarity $>0.85$); an ensemble of three temperatures reduces bias and variance in the routing problem. We measure jury behaviour on synthetic data drawn from the assumed independence model and on real activation manifolds, where the equal-distance idealisation does not hold.
 \end{abstract}
@@ -525,7 +525,7 @@ The identity and its numerical correctness have been verified on synthetic data 
 
 \item Centroid Entanglement (\S\,\ref{thm:centroid_entanglement}): Verified across 6 Saiyan domains at K=20, 7B model at K=100 and K=512. Centroid cosine similarities range from 0.86 to 0.99 in all cases. Scripts: \texttt{jury\_discovery.py}, \texttt{ec2\_scale\_fusion.py}.
 
-\item Contrastive Separation (\S\,\ref{thm:contrastive}): Verified on 8 problem domains. Contrastive routing achieves 72--100\% accuracy where centroid routing achieves 0--77\%. The Riemann case is the most extreme: centroids achieve 0\% (all zeros are identical after SVD), contrastive achieves 100\%. Scripts: \texttt{jury\_discovery.py}, \texttt{jury\_bridge.py}, \texttt{jury\_solve\_all.py}.
+\item Contrastive Separation (\S\,\ref{thm:contrastive}): Verified on 8 problem domains. Contrastive routing achieves 72--100\% accuracy where centroid routing achieves 0--77\%. Scripts: \texttt{jury\_discovery.py}, \texttt{jury\_solve\_all.py}.
 
 \item Three-Temperature Ensemble: Verified on OGD step size optimization. Single jury: 63\% classification accuracy. Ensemble of 3: 80.5\%. Script: \texttt{jury\_ensemble.py}.
 
@@ -542,7 +542,7 @@ All verification is reproducible:
 python scripts/horizon_proof.py          # 10^8 Monte Carlo, instinct horizon
 python scripts/jury_discovery.py         # 7 discovery experiments
 python scripts/jury_solver.py            # 6 improvement experiments
-python scripts/jury_bridge.py            # 3,713-point meta-jury
+
 python scripts/jury_solve_all.py         # 5 open problems
 python scripts/jury_ensemble.py          # Ensemble regression
 python scripts/jury_final.py             # R^2 verification

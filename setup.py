@@ -120,7 +120,7 @@ setup(
     version="1.1.0",
     description=(
         "Riemannian geometry for transformer compression, speculative decoding, "
-        "safety, and the Riemann Hypothesis"
+        "safety, and living-model adaptation"
     ),
     author="William 'Nagusame' Ken Ohara Stewart",
     license="MIT",

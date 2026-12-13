@@ -64,7 +64,7 @@ Verifies every quantitative claim against actual measurement files.
 Flags: REAL (measured), SIM (simulated), UNVERIFIED (no data), MISSING (file not found).
 
 Does NOT run new experiments — it audits existing data against paper claims.
-For Riemann (XVI-XVIII): 26/26 tests already passed in separate verification scripts.
+For the geometric jury foundation: see the jury verification scripts.
 """
 import json, os, sys, glob
 
@@ -273,38 +273,6 @@ check("XV", "COG safe integrated", "cog_safe_integrated_results.json", j is not 
 
 j = json_exists("benchmarks/xv_test_organic.json")
 check("XV", "XV organic test", "xv_test_organic.json", j is not None)
-
-# 
-# PAPERS XVI-XVIII: Riemann
-# 
-print("\n--- Papers XVI-XVIII: Riemann ---")
-j = json_exists("benchmarks/faithfulness_rigorous.json")
-check("XVI-XVIII", "Faithfulness rigorous results", "faithfulness_rigorous.json", j is not None)
-
-j = json_exists("benchmarks/agt_v3_results.json")
-check("XVI-XVIII", "AGT v3 results", "agt_v3_results.json", j is not None)
-
-j = json_exists("benchmarks/acm_prototype_results.json")
-check("XVI-XVIII", "ACM prototype results", "acm_prototype_results.json", j is not None)
-
-j = json_exists("benchmarks/riemann_comprehensive/riemann_comprehensive_verification.json")
-check("XVI-XVIII", "Comprehensive verification (9 tests)", "riemann_comprehensive/", j is not None)
-
-j = json_exists("benchmarks/riemann_adversarial/riemann_adversarial_results.json")
-check("XVI-XVIII", "Adversarial verification (10 tests)", "riemann_adversarial/", j is not None)
-
-j = json_exists("benchmarks/riemann_mega/riemann_mega_verification.json")
-check("XVI-XVIII", "Mega verification (7 tests)", "riemann_mega/", j is not None)
-
-j = json_exists("benchmarks/agt_50k_results.json")
-check("XVI-XVIII", "AGT 50K primes (EC2 L40S)", "agt_50k_results.json", j is not None)
-
-check("XVI-XVIII", "Riemann comprehensive script", "scripts/riemann_comprehensive_verify.py",
-     file_exists("scripts/riemann_comprehensive_verify.py"))
-check("XVI-XVIII", "Riemann adversarial script", "scripts/riemann_adversarial_tests.py",
-     file_exists("scripts/riemann_adversarial_tests.py"))
-check("XVI-XVIII", "Riemann mega script", "scripts/riemann_mega_verify.py",
-     file_exists("scripts/riemann_mega_verify.py"))
 
 # 
 # CROSS-CUTTING: ISAGI, .MIKU, hypertensorize

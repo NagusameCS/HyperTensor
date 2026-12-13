@@ -96,7 +96,7 @@ def train_ugt_on_7b(model, tok, n_prompts=20, k=20, seed=42, n_finetune=300):
         "A transformer model uses self-attention to weigh token importance in sequences.",
         "Backpropagation computes gradients of the loss using the chain rule of calculus.",
         "Quantum mechanics describes particles through probabilistic wave functions.",
-        "The Riemann zeta function encodes the distribution of prime numbers analytically.",
+        "Low-rank projections encode the dominant structure of a matrix analytically.",
         "Shakespeare wrote approximately 39 plays including Hamlet, Macbeth, and King Lear.",
         "The Renaissance period marked the rebirth of classical art and scientific inquiry.",
         "General relativity describes gravity as the curvature of spacetime by mass.",

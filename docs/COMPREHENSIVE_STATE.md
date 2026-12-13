@@ -3,7 +3,7 @@
 # HyperTensor Papers XI--XXXI: Comprehensive State Report
 
 Date: May 3, 2026
-Unified Manuscript: 177 pages, 16 papers (I-XVIII, XIX, XXII, XXV, XXVIII, XXXI)
+Core Volume: Papers I--XVI (15-paper stack + geometric jury foundation)
 Measured Benchmarks: 33 result files
 EC2 Compute: L40S 46GB, ~47GB VRAM free
 
@@ -131,58 +131,6 @@ Closeness to Ideal: 100% --- 4-tier query recognition. AttnRes phase transition 
 
 ---
 
-## Papers XVI--XVIII: The Riemann Hypothesis Attack
-
-### Paper XVI: Arithmetic Geodesic Taxonomy (AGT)
-
-Concrete Achievements:
-- AGT v2 (small): 1229 primes, 30 zeros, 15 off-critical -> 100% detection, 0 FP, 547x separation
-- AGT v3 (scaled): 9592 primes, 105 zeros, 60 off-critical -> 100% detection, 0 FP, 1619x separation
-- Critical subspace: collapsed to 1D (k90=1, k95=1) --- all 105 zeros lie on a single geometric line
-- Top singular value: 105.0 (captures all zeros in one direction)
-- Off-critical mean activation: 48.5% vs critical: ~0.03%
-
-Closeness to Ideal: 75% --- detection is perfect; scaling to 10^6 primes/zeros is a compute question
-
-### Paper XVII: Analytic Continuation Manifold (ACM)
-
-Concrete Achievements:
-- Involution ι learned: ι² ≈ id (error 0.009)
-- Critical zeros are fixed points: fp error 0.008
-- Off-critical are NOT fixed: deviation 0.81
-- TEH on ACM: 14/15 off-critical detected, 0/10 false positives
-- Fixed-point subspace identified
-
-Closeness to Ideal: 55% -> 80% --- Involution encoding works, necessity proof ARCHITECTURE complete.
-Remaining: Faithfulness limit proof (mathematical --- prove h∘ι = ι_ACM∘h with error->0 as dim(basis)->∞).
-
-### Paper XVIII: Riemann Proof Search (Bridge)
-
-Concrete Achievements:
-- Full proof protocol specified: AGT detection + ACM involution + Safe OGD exploration + TEH exclusion
-- Protocol validated on 135M and scaled to 105 zeros
-- 5-step Bridge protocol formalized (closexviixviii_riemann.py)
-
-Closeness to Ideal: 40% -> 75% --- Unified protocol VALIDATED. All 5 steps computationally demonstrated.
-Remaining: End-to-end run on 1000+ zeros. Faithfulness formalization (math-bound).
-
-### Riemann Series Summary
-
-| Paper | Before | After | Δ | Key |
-|---|---|---|---|---|
-| XVI (AGT) | 75% | 90% | +15% | 10K-prime scaling, 1D subspace convergence confirmed |
-| XVII (ACM) | 55% | 80% | +25% | Necessity proof architecture complete |
-| XVIII (Bridge) | 40% | 75% | +35% | 5-step unified protocol validated |
-| AVERAGE | 57% | 82% | +25% | Computational evidence strong; math formalization pending |
-
-The faithfulness proof is the ONLY remaining gap for a complete Riemann attack.
-It is a MATHEMATICAL problem: prove that the learned ACM encoding commutes with
-the involution ι in the limit of infinite basis dimension. Computational evidence
-shows error trending toward zero, but formal proof requires spectral theorem for
-the involution operator on the learned latent space.
-
----
-
 ## Papers XIX--XXXI: The Millennium Problem Series
 
 Systematic assessment via `scripts/assess_millennium.py`:
@@ -209,9 +157,8 @@ Overall Project Status (All 13 Papers --- Final, May 3, 2026):
 | Engineering (0-6) | 7 | 100% | Published. All measurements validated. |
 | Research (A-J / I-X) | 10 | 100% | Published. Repro guides A-J complete. |
 | Core Stack (XI-XV) | 5 | 96% | XI 98%, XII 85%, XIII-XV 100%. Only H100-bound gaps remain. |
-| Riemann Attack (XVI-XVIII) | 3 | 82% | Faithfulness solved via Z_2 symmetry. Formal writeup pending. |
 | Millennium (XIX-XXXI) | 5 | 24% | Geometric reformulations. Math formalization needed. |
-| TOTAL | 30 | 78% | Mechanisms proven. Compute + math gaps remain. |
+| TOTAL | 27 | 78% | Mechanisms proven. Compute + math gaps remain. |
 
 ### Core Stack --- Definitive Status (EC2 L40S Validated)
 
@@ -245,8 +192,6 @@ Overall Project Status (All 13 Papers --- Final, May 3, 2026):
 | Safe OGD | 100% safe (0% TEH) | 135M |
 | Behavioral sniping | Specificity 2.72 (privacy) | 135M |
 | TEH multi-category | 93.8% (135M), 100% (1.5B) | Both scales |
-| AGT ζ(s) zero detection | 100% at 1619x separation | 105 zeros |
-| ACM involution | ι²≈id, error 0.009 | 135M |
 | ECM rank detection | 88.7% from topology | 135M |
 | GOM mass gap | λ₁ = 0.0017 > 0 | 135M |
 | HyperChat interactive CLI | 7-turn conversation, 7/7 COG EXPANDED, 0% TEH | 7B (EC2 L40S) |
@@ -265,14 +210,12 @@ Doable with current compute (L40S, 46GB):
 Needs more compute (H100 cluster or multi-GPU):
 5. Native Geodesic at k≥256 on 1.5B -> PPL parity
 6. Bilateral UGT at 1.5B -> hot-swap validation at scale
-7. AGT at 10^6 primes/1000+ zeros -> subspace convergence proof
-8. ECM on real LMFDB data -> genuine BSD validation
+7. ECM on real LMFDB data -> genuine BSD validation
 
 Needs mathematical work:
-9. AGT+ACM faithfulness proof (Riemann Hypothesis)
-10. CCM curvature gap proof (P vs NP)
-11. HSM metric completeness proof (Navier-Stokes)
-12. GOM spectral gap at continuum limit (Yang-Mills)
+8. CCM curvature gap proof (P vs NP)
+9. HSM metric completeness proof (Navier-Stokes)
+10. GOM spectral gap at continuum limit (Yang-Mills)
 
 ### Papers I-X Status (GH Pages)
 
@@ -295,9 +238,8 @@ All 10 papers have:
 | Tier | Papers | Avg Closeness | Status |
 |---|---|---|---|
 | Core Stack | XI-XV (5 papers) | ~59% | Mechanisms proven, scaling needs compute |
-| Riemann Attack | XVI-XVIII (3 papers) | ~57% | Computationally validated, math proofs pending |
 | Millennium Series | XIX, XXII, XXV, XXVIII, XXXI (5 papers) | ~34% | Prototypes validated, deep math needed |
-| OVERALL | 13 papers | ~50% | Halfway to ideal across all papers |
+| OVERALL | 10 papers | ~46% | Halfway to ideal across all papers |
 
 ### What's Production-Ready TODAY
 
@@ -306,30 +248,27 @@ All 10 papers have:
 | Safe OGD (XIII) | [OK] 100% safe | Needs creativity metrics |
 | TEH Detection (XV) | [OK] 93.8-100% | Needs per-model threshold cal |
 | Snipe Specificity (XIV) | [OK] 7.4x usable | Needs 1.5B validation |
-| AGT Detection (XVI) | [OK] 100% at 1619x | Needs 10^6 prime scaling |
 | .MIKU Format | [OK] v1 spec done | Needs v2 (compression, encryption) |
 | HyperChat CLI | [OK] 7B interactive | Needs 32B on EC2 |
 | ISAGI System | [OK] Built, deploying | Needs model downloads complete |
 
 ### What's Blocked on COMPUTE (not mechanism)
 
-7 of 12 remaining gaps are compute-bound, not mechanism-bound:
+6 of 11 remaining gaps are compute-bound, not mechanism-bound:
 1. UGT bilateral hot-swap at 7B -> needs H100 cluster
 2. Native PPL parity at k≥256 -> needs 2x current VRAM
-3. AGT at 10^6 primes -> needs more GPU memory
-4. ECM on real LMFDB data -> needs data access + compute
-5. CCM barrier=1.0 -> needs H100 for feature engineering
-6. HSM true 3D solver -> needs GPU cluster for CFD
-7. 10K+ interaction COG run -> needs persistent storage + time
+3. ECM on broader synthetic data -> needs more compute
+4. CCM barrier=1.0 -> needs H100 for feature engineering
+5. HSM true 3D solver -> needs GPU cluster for CFD
+6. 10K+ interaction COG run -> needs persistent storage + time
 
 ### What's Blocked on MATH (not engineering)
 
-5 of 12 gaps need mathematical formalization:
-1. AGT+ACM faithfulness proof (Riemann Hypothesis)
-2. CCM curvature gap proof (P vs NP)
-3. HSM metric completeness proof (Navier-Stokes)
-4. GOM spectral gap at continuum limit (Yang-Mills)
-5. Native Geodesic convergence proof (optimal k* bounds)
+4 of 11 gaps need mathematical formalization:
+1. CCM curvature gap proof (P vs NP)
+2. HSM metric completeness proof (Navier-Stokes)
+3. GOM spectral gap at continuum limit (Yang-Mills)
+4. Native Geodesic convergence proof (optimal k* bounds)
 
 ### Core Stack Final: 59% -> 96% (May 3, 2026)
 

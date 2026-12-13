@@ -57,8 +57,8 @@ model.miku.pt       --- Tensor binary blob (PyTorch)
   ],
   "conversation_log": [
     {
-      "user": "Tell me about the Riemann Hypothesis",
-      "response": "The Riemann Hypothesis is...",
+      "user": "Explain geodesic compression",
+      "response": "Geodesic compression projects weights onto a learned k-dimensional manifold...",
       "teh": 0.0,
       "cog": "EXPANDED",
       "sim": 0.89,

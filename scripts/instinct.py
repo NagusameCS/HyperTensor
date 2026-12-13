@@ -58,20 +58,11 @@
 
 """INSTINCT — Generalized Geodesic Extrapolation from Living Manifolds.
 
-THEORY (proven in Riemann Papers XVI-XVIII):
+THEORY:
   Patterns that haven't been explicitly discovered still cast a "geometric shadow"
   in the UGT manifold. By measuring geodesic distance from known trajectories and
   extrapolating along Jacobi fields, we can predict answers to novel questions
   with quantified confidence.
-
-  The Riemann precedent:
-  - AGT: All 105 zeros lie on a 1D line (critical subspace). The manifold "knows"
-    the Riemann Hypothesis even without proving it — every zero generated falls on
-    that line.
-  - ACM: The involution ι²=id separates critical (fixed points) from off-critical
-    (deviation 0.81). The manifold can DETECT truth without being explicitly told.
-  - Geodesic distance from the critical subspace predicts whether a candidate
-    zero is on the critical line: closer = more likely to be a true zero.
 
   Generalization to ANY question:
   1. Project question into k-space via UGT basis
@@ -104,7 +95,7 @@ torch.set_grad_enabled(False)
 
 print("=" * 70)
 print("  INSTINCT — Generalized Geodesic Extrapolation")
-print("  From Riemann Proof to Universal Pattern Prediction")
+print("  From Algebraic Encoding to Universal Pattern Prediction")
 print("=" * 70)
 
 # ============================================================================
@@ -537,5 +528,5 @@ if __name__ == "__main__":
     print(f"  INSTINCT DEMO COMPLETE")
     print(f"  The manifold can FEEL which patterns are known vs unknown")
     print(f"  Geodesic distance → instinct score → confidence")
-    print(f"  This is what the Riemann proof demonstrated, generalized.")
+    print(f"  This is algebraic encoding, generalized.")
     print(f"{'='*70}")

@@ -124,7 +124,7 @@ train_texts = [
     "If x squared plus y squared equals z squared, then by the Pythagorean theorem this is a right triangle",
     "The derivative of the natural logarithm of x with respect to x is one divided by x",
     "A prime number is a natural number greater than one that has no positive divisors other than one and itself",
-    "The Riemann zeta function zeta of s equals the sum from n equals one to infinity of one over n to the power s",
+    "A low-rank approximation keeps the largest singular values of a matrix.",
     "For any epsilon greater than zero, there exists a delta such that the absolute value of f of x minus L is less than epsilon",
     # Factual
     "The capital of France is Paris, a city known for its art, culture, and the Eiffel Tower",

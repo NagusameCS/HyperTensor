@@ -11,7 +11,7 @@ point directly encodes sorted position.
 ## Theoretical Foundation
 
 HyperSort implements the mathematical framework from the HyperTensor extended volume
-(Papers I–XVIII). The key insight:
+(Papers I–XVI). The key insight:
 
 1. **Comparison Manifold** $\mathcal{M}_c$: A $k$-dimensional Riemannian manifold where
    the geodesic distance $d(x, r)$ from a fixed reference point $r$ encodes total order.
@@ -205,5 +205,5 @@ MIT — see [LICENSE](LICENSE) file.
 ## Related Work
 
 - [HyperTensor](https://github.com/NagusameCS/HyperTensor) — The parent project
-- Papers I–XVIII in `ARXIV_SUBMISSIONS/` — Full theoretical foundation
-- `volume_extended.tex` — Master compilation of all papers
+- Papers I–XVI in `ARXIV_SUBMISSIONS/` — Full theoretical foundation
+- `volume.tex` — Master compilation of all papers

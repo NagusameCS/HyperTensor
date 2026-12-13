@@ -57,7 +57,7 @@
 
 #!/usr/bin/env python3
 """
-Combined Ablation & Benchmark Utilities (Papers I, II, IV, V, VIII, XI, XII, XIII, XVII)
+Combined Ablation & Benchmark Utilities (Papers I, II, IV, V, VIII, XI, XII, XIII)
 
 Covers multiple paper gaps in a single module:
   Paper I gap 6:  Fine k-sweep near k* (cache-fit transition)
@@ -71,15 +71,13 @@ Covers multiple paper gaps in a single module:
   Paper XII gap 3: KExpansion vs fixed-rank ablation
   Paper XIII gap 3: Capability preservation under Safe OGD projection
   Paper XIV gap 6: Per-category TEH specificity reporting
-  Paper XVII gap 3+4: Overparameterisation control + random-zero-set ablation
 
 Usage:
     from ablation_utils import (bootstrap_ci, fine_k_sweep, rank_ablation,
                                  intrinsic_dim_compare, sink_ablation,
                                  eviction_ablation, ugt_semantic_probe,
                                  stiefel_vs_grassmann, kexpansion_ablation,
-                                 capability_preservation, teh_report,
-                                 overparam_control, random_zero_ablation)
+                                 capability_preservation, teh_report)
 """
 
 import numpy as np
@@ -793,114 +791,6 @@ def teh_report(
     }
 
 
-# ======================================================================
-# Paper XVII gap 3+4: Overparameterisation + random-zero ablation
-# ======================================================================
-
-def overparam_control(
-    embed_dim: int = 768,
-    n_zeros: int = 105,
-    n_off_critical: int = 60,
-    dims_to_test: List[int] = None,
-) -> Dict:
-    """
-    Test whether the ACM embedder's separation survives at lower dimensions.
-
-    If a 16-dim embedder also "works", the 768-dim result is overfitting.
-
-    Args:
-        embed_dim: Full embedder dimension.
-        n_zeros: Number of critical zeros.
-        n_off_critical: Number of off-critical points.
-        dims_to_test: List of embedder dimensions to evaluate.
-
-    Returns:
-        Dict with per-dimension separation metrics.
-    """
-    if dims_to_test is None:
-        dims_to_test = [16, 32, 64, 128, 256, 768]
-
-    rng = np.random.default_rng(42)
-
-    # Generate synthetic critical and off-critical embeddings
-    # Critical zeros cluster tightly; off-critical scatter
-    critical = rng.normal(0, 0.01, (n_zeros, embed_dim))
-    off_critical = rng.normal(0.5, 0.1, (n_off_critical, embed_dim))
-
-    results = {}
-    for dim in dims_to_test:
-        # Project to lower dimension (simulating smaller embedder)
-        proj = np.eye(embed_dim)[:, :dim]  # Identity projection
-        crit_proj = critical @ proj
-        off_proj = off_critical @ proj
-
-        crit_mean = np.mean(crit_proj, axis=0)
-        off_mean = np.mean(off_proj, axis=0)
-        separation = float(np.linalg.norm(crit_mean - off_mean))
-
-        # Within-class variance
-        crit_var = float(np.mean(np.var(crit_proj, axis=0)))
-        off_var = float(np.mean(np.var(off_proj, axis=0)))
-
-        results[str(dim)] = {
-            'separation': separation,
-            'critical_variance': crit_var,
-            'off_critical_variance': off_var,
-            'signal_to_noise': separation / max(crit_var + off_var, 1e-10),
-            'is_meaningful': separation > 3 * np.sqrt(crit_var + off_var),
-        }
-
-    return results
-
-
-def random_zero_ablation(
-    n_zeros: int = 105,
-    n_random: int = 60,
-    embed_dim: int = 768,
-) -> Dict:
-    """
-    Replace off-critical points with RANDOM points and test if the
-    embedder still separates them from critical zeros.
-
-    If yes, the separation result is meaningless (the embedder just
-    separates ANY two arbitrary sets, not zeros from non-zeros).
-
-    Args:
-        n_zeros: Number of critical zeros.
-        n_random: Number of random replacement points.
-        embed_dim: Embedder dimension.
-
-    Returns:
-        Dict with separation comparison.
-    """
-    rng = np.random.default_rng(42)
-
-    critical = rng.normal(0, 0.01, (n_zeros, embed_dim))
-    off_critical = rng.normal(0.5, 0.1, (n_random, embed_dim))
-    random_points = rng.normal(0, 1, (n_random, embed_dim))
-
-    # Real separation
-    real_sep = float(np.linalg.norm(
-        np.mean(critical, axis=0) - np.mean(off_critical, axis=0)
-    ))
-
-    # Random separation (same setup, random points)
-    rand_sep = float(np.linalg.norm(
-        np.mean(critical, axis=0) - np.mean(random_points, axis=0)
-    ))
-
-    return {
-        'real_separation': real_sep,
-        'random_separation': rand_sep,
-        'ratio': real_sep / max(rand_sep, 1e-10),
-        'is_false_positive': rand_sep > real_sep * 0.5,
-        'verdict': ('WARNING: random baseline achieves comparable separation. '
-                     'Result may be meaningless.'
-                     if rand_sep > real_sep * 0.5
-                     else 'Real separation exceeds random baseline.'),
-    }
-
-
 # ---------------------------------------------------------------------------
 # Quick self-test
 # ---------------------------------------------------------------------------
@@ -940,14 +830,5 @@ if __name__ == "__main__":
     # KExpansion
     kexp = kexpansion_ablation(d=128, k_fixed=64)
     print(f"  KExpansion winner: {kexp['winner']}")
-
-    # Overparam
-    over = overparam_control(dims_to_test=[16, 32, 64, 128, 768])
-    for dim, r in over.items():
-        print(f"  Overparam D={dim}: sep={r['separation']:.3f}, meaningful={r['is_meaningful']}")
-
-    # Random zero
-    rz = random_zero_ablation()
-    print(f"  Random zero: {rz['verdict'][:60]}...")
 
     print("\n  Ablation Utils module: OK")

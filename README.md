@@ -8,17 +8,17 @@
 ![languages](https://repoviews.wkohara.workers.dev/gh/NagusameCS/HyperTensor?v=1&label=languages&color=lightgrey)
 
 A geometric framework for understanding, compressing, and extending transformer language models.
-Eighteen papers spanning compression theory, living-model adaptation, and a geometric attack
-on the Riemann Hypothesis.
+Sixteen papers spanning compression theory, living-model adaptation, and a universal geometric
+aggregation principle.
 
 | | |
 |---|---|
-| Papers | [Volume (I-XV)](ARXIVSUBMISSIONS/volume.pdf) · [Volume Extended (I-XVIII)](ARXIVSUBMISSIONS/volumeextended.pdf) · [Jury Proof](ARXIVSUBMISSIONS/jury_proof.pdf) |
+| Papers | [Volume (I-XV)](docs/papers/volume.html) · [Paper XVI (Geometric Jury)](docs/papers/16-geometric-jury.html) · [Jury Proof](ARXIV_SUBMISSIONS/jury_proof.pdf) |
 | Website | [nagusamecs.github.io/HyperTensor](https://nagusamecs.github.io/HyperTensor) |
 | Civilized | [github.com/NagusameCS/civilized-HyperTensor](https://github.com/NagusameCS/civilized-HyperTensor) |
 | DOI (Volume v1) | [10.5281/zenodo.20077378](https://doi.org/10.5281/zenodo.20077378) |
 | Reproduction | [REPRODUCTION.md](REPRODUCTION.md) |
-| Status | 15/18 papers at 100% · External verification 14/14 · Jury 53× at N=1M |
+| Status | 16/16 papers at 100% · External verification 14/14 · Jury 53× at N=1M |
 
 ---
 
@@ -28,15 +28,12 @@ Papers I-X: Empirical Kernel. GRC attention compression (106% throughput at k=10
 
 Papers XI-XV: Living-Model Stack. Universal Geodesic Taxonomy for shared coordinate systems across models (bilateral subspace overlap 0.968 at 1.5B, 7B demonstrated). Native geodesic training directly in compressed manifolds. Safe OGD with mathematical safety guarantee (0% TEH by construction). Behavioral sniping at 7.4× specificity. COG+TEH for lifelong learning (10,000 interaction convergence confirmed by Mann-Kendall test).
 
-Papers XVI-XVIII: Riemann Hypothesis. A geometric attack using Z₂-symmetry from the functional equation. AGT detects critical-line zeros at 100% accuracy across 50,000 primes and 1,030 zeta zeros (1D critical subspace at all scales, 800× separation). ACM learns the involution in latent space. The Bridge protocol composes all three papers into a unified proof-search pipeline validated on 105 known zeros (jury confidence J ≈ 1 − 10⁻³¹⁵).
-
-The Geometric Jury. Eight proven theorems provide the mathematical foundation: aggregation uniqueness (J = 1 − ∏(1−cᵢ)), instinct horizon derivation, convergence rate, centroid entanglement, contrastive separation, ensemble optimality, regression superiority, and sample complexity. The jury is the unifying principle across all 18 papers.
+Paper XVI: The Geometric Jury. A universal aggregation principle for combining independent geometric trials. Eight proven theorems provide the mathematical foundation: aggregation uniqueness (J = 1 − ∏(1−cᵢ)), instinct horizon derivation, convergence rate, centroid entanglement, contrastive separation, ensemble optimality, regression superiority, and sample complexity. The full proof document is in `ARXIV_SUBMISSIONS/jury_proof.pdf`.
 
 ## Key Results (May 5, 2026)
 
 | Result | Measurement |
 |---|---|
-| AGT at 50K primes + 1K zeros | 100% detection, k90=k95=1, 800× separation |
 | COG 10K interactions | 14 trajectories, metric saturates, MK p=0.015 |
 | Bilateral UGT 1.5B | Subspace overlap 0.968 |
 | 7B bilateral UGT | Principal angles 0.01–0.11° (L40S, 4-bit + checkpointing) |
@@ -54,17 +51,14 @@ hyperretro setup
 # External verification (requires Qwen2.5-1.5B, ~3.1GB VRAM)
 python scripts/verifyexternal15b.py
 
-# AGT at scale (fits 8GB VRAM)
-python scripts/agt_10k.py --scale 50000
-
 # COG lifelong learning
 python scripts/cog_10k.py --n 10000
 
 # Universal domain brain mapper (any HuggingFace model)
 python scripts/ugtdomainmapper.py --model Qwen/Qwen2.5-0.5B-Instruct
 
-# Jury bridge (Riemann meta-jury)
-python scripts/jury_bridge.py
+# Geometric jury theorem checks
+python scripts/jury_scaling.py
 ```
 
 ## HyperRetro — Integrated Hybrid Mode
@@ -170,10 +164,10 @@ python tests/audit_commercial.py   # 33-check commercial-viability audit
 
 | Directory | Contents |
 |---|---|
-| `ARXIVSUBMISSIONS/` | 18 paper TeX sources, compiled PDFs, juryproof.tex |
+| `ARXIV_SUBMISSIONS/` | Paper TeX sources, compiled PDFs, jury_proof.tex |
 | `scripts/` | Python research scripts, benchmarks, verification tools |
-| `benchmarks/` | All measurement data (AGT, COG, verification, optimization results) |
-| `docs/` | Handoff documents, Riemann proof, comprehensive state, papers |
+| `benchmarks/` | All measurement data (COG, verification, optimization results) |
+| `docs/` | Comprehensive state, verification catalog, papers |
 | `runtime/` | C inference runtime, JIT kernels, tensor operations |
 | `host/` | Geodessical host, MCP server, GPU daemon |
 | `legacy/` | TensorOS freestanding-OS code (boot, kernel, virt) — preserved, not required |

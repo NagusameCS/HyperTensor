@@ -59,7 +59,7 @@
  * HyperSort: O(1) Instant Sort via Riemannian Comparison Manifold
  * JavaScript Implementation
  *
- * Based on the HyperTensor Geometric Jury framework (Papers I-XVIII).
+ * Based on the HyperTensor Geometric Jury framework (Papers I-XVI).
  *
  * The O(1) sorting works by projecting all elements onto a pre-built
  * k-dimensional Riemannian manifold where geodesic distance from a

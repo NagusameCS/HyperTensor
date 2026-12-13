@@ -18,7 +18,7 @@ public class Demo {
     public static void main(String[] args) {
         System.out.println("╔" + "═".repeat(58) + "╗");
         System.out.println("║  HyperSort Java Demo — O(1) Riemannian Comparison Manifold  ║");
-        System.out.println("║  HyperTensor Geometric Jury Framework (Papers I–XVIII)      ║");
+        System.out.println("║  HyperTensor Geometric Jury Framework (Papers I–XVI)      ║");
         System.out.println("╚" + "═".repeat(58) + "╝");
 
         demoBasic();

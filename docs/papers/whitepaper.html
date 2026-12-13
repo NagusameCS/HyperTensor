@@ -6177,7 +6177,7 @@ $$\mathcal{L}(B) = -\sum_{i \lt j} \mathrm{cos}(B^T \bar{h}_i, B^T \bar{h}_j) + 
 <p>After each optimisation step, QR retraction projects the basis back onto the Stiefel manifold: $B \leftarrow Q$ where $Q, R = \mathrm{QR}(B)$.</p>
 
 <h3>1.4 Algebraic Zone Encoding (Riemann-Inspired, May 2026)</h3>
-<p>A key insight from our Riemann Hypothesis research (Papers XVI&ndash;XVIII) transfers directly to UGT: encode invariants explicitly as feature coordinates. Rather than inferring zone membership from the basis projection, we prepend the zone type ID as the first coordinate of the feature vector:</p>
+<p>A key insight transfers directly to UGT: encode invariants explicitly as feature coordinates. Rather than inferring zone membership from the basis projection, we prepend the zone type ID as the first coordinate of the feature vector:</p>
 $$f_{\mathrm{aug}}(s) = [\, \mathrm{zone\_id},\, h(s) \,] \in \mathbb{R}^{d+1}$$
 <p>This makes zone routing algebraic rather than learned --- the SVD cleanly separates zones by their explicit ID coordinate. The routing accuracy is scale-independent because the zone ID is not inferred from statistics that change with model size.</p>
 
@@ -6333,7 +6333,7 @@ B.data = Q</code></pre>
 <section id="analytic-k">
 <h2>4. Analytic k* via AttnRes Phase Transition</h2>
 <p>The AttnRes phase transition (Paper III / C) reveals that GRC throughput peaks at $k/d \approx 0.45$. This sweet spot is an algebraic invariant determined by GPU L2 cache size: $k^* = \mathrm{L2\_MB} \times 42.7$. For Native Geodesic Training, the same invariant applies: the compression rank that maximises throughput while preserving quality is the same $k^*$ predicted by L2 cache residency.</p>
-<p>This insight, transferred from the Riemann Hypothesis research (Papers XVI&ndash;XVIII), eliminates trial-and-error $k$-selection. For any GPU, the optimal compression rank is computable from the L2 cache size alone.</p>
+<p>This insight eliminates trial-and-error $k$-selection. For any GPU, the optimal compression rank is computable from the L2 cache size alone.</p>
 
 
 </section>

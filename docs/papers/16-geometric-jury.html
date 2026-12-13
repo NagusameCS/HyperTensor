@@ -139,7 +139,7 @@ Paper complete. 8 theorems proven. External verification: 14/14 claims confirmed
 <tr><td>UGT zone routing</td><td>Zone exemplars</td><td>Cosine similarity</td><td>Variable</td><td>94% zone purity</td></tr>
 <tr><td>COG trajectory cache</td><td>Cached interactions</td><td>exp(-d_i/R)</td><td>Variable</td><td>4-tier recognition</td></tr>
 <tr><td>Saiyan fusion</td><td>Domain trajectories</td><td>softmax(sim x T)</td><td>600</td><td>+0.9% over parent</td></tr>
-<tr><td>Riemann zeros</td><td>Zeta zeros</td><td>D(s) agreement</td><td>105</td><td>J = 1 - 10^{-315}</td></tr>
+
 <tr><td>GTC acceleration</td><td>Cache entries</td><td>Domain proximity</td><td>20 sample</td><td>93-98% savings</td></tr>
 <tr><td>OGD calibration</td><td>Alpha samples</td><td>Composite score</td><td>400</td><td>R^2 = 0.758</td></tr>
 <tr><td>GRC optimal k</td><td>Spectrum features</td><td>L2 cache match</td><td>350</td><td>100% (5 GPU types)</td></tr>
@@ -171,11 +171,9 @@ Paper complete. 8 theorems proven. External verification: 14/14 claims confirmed
 <thead><tr><th>Verification</th><th>Script</th><th>Result</th></tr></thead>
 <tbody>
 <tr><td>10^8 Monte Carlo jury validation</td><td>horizon_proof.py</td><td>Error 3.44e-8 (known), 2.10e-7 (unknown)</td></tr>
-<tr><td>3,713-point meta-jury sweep</td><td>jury_bridge.py</td><td>100% critical line detection, r=1.0000</td></tr>
 <tr><td>Cross-domain transfer matrix</td><td>jury_discovery.py</td><td>6 Saiyan domains, 7 experiments</td></tr>
 <tr><td>Fusion prediction testing</td><td>jury_solver.py</td><td>6 improvement experiments, 3 wins</td></tr>
 <tr><td>All-fusion matrix benchmark</td><td>jury_advance.py</td><td>rho=0.561 (p=0.03) ranking correlation</td></tr>
-<tr><td>Millennium problem test</td><td>millennium_jury.py</td><td>P vs NP, BSD, Yang-Mills</td></tr>
 <tr><td>Open problem solving</td><td>jury_open.py + jury_final.py</td><td>5 problems, GRC 100%, OGD R^2=0.758</td></tr>
 <tr><td>Gap analysis</td><td>jury_gaps.py</td><td>5 new solvable gaps found</td></tr>
 <tr><td>GTC acceleration</td><td>jury_gtc.py + jury_gtc_extreme.py</td><td>93-98% comparison savings</td></tr>
@@ -203,7 +201,6 @@ python scripts/jury_solver.py
 python scripts/jury_advance.py
 
 # Mathematical validation
-python scripts/jury_bridge.py
 python scripts/horizon_proof.py
 
 # Open problem solving
@@ -214,21 +211,16 @@ python scripts/jury_gaps.py
 # GTC acceleration
 python scripts/jury_gtc.py
 python scripts/jury_gtc_extreme.py
-
-# Millennium problems
-python scripts/millennium_jury.py
 </pre>
 
 <h3>4.2 Benchmark Files</h3>
 
 <p>All measurement outputs are in <code>benchmarks/</code>. Key files:</p>
 <ul>
-<li><code>benchmarks/jury_bridge/faithfulness_report.json</code></li>
 <li><code>benchmarks/jury_solver/results.json</code></li>
 <li><code>benchmarks/jury_advance/results.json</code></li>
 <li><code>benchmarks/jury_gtc/results.json</code></li>
 <li><code>benchmarks/jury_gtc_extreme/results.json</code></li>
-<li><code>benchmarks/millennium_jury/results.json</code></li>
 <li><code>benchmarks/jury_open/results.json</code></li>
 <li><code>benchmarks/jury_final/results.json</code></li>
 <li><code>benchmarks/jury_gaps/results.json</code></li>

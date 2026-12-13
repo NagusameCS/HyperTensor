@@ -178,7 +178,7 @@ report = {
             f"XII: Native PPL parity {'ACHIEVED' if final_var >= 90 else 'needs k>=' + str(k_opt)} (mechanism proven)",
         ],
         "math_bound": [
-            "Riemann faithfulness formal writeup",
+            "Formal mathematical writeup",
             "Millennium formalization (5 papers)",
         ],
     }

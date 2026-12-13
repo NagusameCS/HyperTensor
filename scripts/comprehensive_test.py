@@ -252,16 +252,9 @@ print("TEST SUITE 3: GRC Compression / Volume Integrity")
 print("=" * 65)
 
 try:
-    # Check volume compiles
-    tex_path = os.path.join(ROOT, 'ARXIV_SUBMISSIONS', 'volume_extended.tex')
-    pdf_path = os.path.join(ROOT, 'ARXIV_SUBMISSIONS', 'volume_extended.pdf')
-    check("volume_extended.tex exists", os.path.exists(tex_path))
-    check("volume_extended.pdf exists", os.path.exists(pdf_path))
-
-    if os.path.exists(pdf_path):
-        pdf_size = os.path.getsize(pdf_path)
-        check("PDF > 1MB", pdf_size > 1_000_000, f"{pdf_size/1e6:.1f}MB")
-        check("PDF < 10MB", pdf_size < 10_000_000, f"{pdf_size/1e6:.1f}MB")
+    # Check volume source
+    tex_path = os.path.join(ROOT, 'ARXIV_SUBMISSIONS', 'volume.tex')
+    check("volume.tex exists", os.path.exists(tex_path))
 
     # Check all paper sources exist
     paper_dirs = [d for d in os.listdir(os.path.join(ROOT, 'ARXIV_SUBMISSIONS')) if d.startswith('paper-')]
@@ -345,20 +338,15 @@ try:
         check(f"Paper has abstract: {name}", has_abstract)
         check(f"Paper has end document: {name}", has_end_doc)
 
-    # Check jury_proof and mathematician_handoff
-    for f in ['jury_proof.tex', 'mathematician_handoff.tex']:
-        fp = os.path.join(papers_dir, f)
-        exists = os.path.exists(fp)
-        check(f"Special doc exists: {f}", exists)
-        if exists:
-            with open(fp, 'r', encoding='utf-8', errors='ignore') as fh:
-                c = fh.read()
-            if f == 'mathematician_handoff.tex':
-                check(f"  has end document", '\\end{document}' in c)
-                check(f"  is handoff (no abstract needed)", True, "handoff document")
-            else:
-                check(f"  has abstract", '\\begin{abstract}' in c)
-                check(f"  has end document", '\\end{document}' in c)
+    # Check the jury proof document
+    fp = os.path.join(papers_dir, 'jury_proof.tex')
+    exists = os.path.exists(fp)
+    check("Special doc exists: jury_proof.tex", exists)
+    if exists:
+        with open(fp, 'r', encoding='utf-8', errors='ignore') as fh:
+            c = fh.read()
+        check("  has abstract", '\\begin{abstract}' in c)
+        check("  has end document", '\\end{document}' in c)
 except Exception as e:
     check("Paper integrity check crashed", False, str(e)[:100])
 

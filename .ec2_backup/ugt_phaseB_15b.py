@@ -141,7 +141,7 @@ math_data=[
     "The integral of x squared dx equals x cubed divided by three plus a constant",
     "The eigenvalues of a symmetric matrix are always real numbers",
     "A group is abelian if and only if the group operation is commutative",
-    "The Riemann zeta function has a meromorphic continuation to the complex plane",
+    "A low-rank projection preserves the dominant subspace of a matrix",
     "By Fermat's little theorem, a to the power p minus one is congruent to one modulo p",
 ]*30
 

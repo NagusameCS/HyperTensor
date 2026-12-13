@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reproduce Papers XI–XVIII — HyperTensor Research</title>
-<meta name="description" content="Step-by-step reproduction guide for HyperTensor Papers XI–XVIII: UGT, Native Geodesic Training, Safe OGD, Snipe, COG+TEH, AGT, ACM, Bridge Protocol.">
+<title>Reproduce Papers XI–XV + Jury Foundation — HyperTensor Research</title>
+<meta name="description" content="Step-by-step reproduction guide for HyperTensor Papers XI–XV: UGT, Native Geodesic Training, Safe OGD, Snipe, COG+TEH, plus the geometric jury foundation.">
 <meta name="robots" content="index, follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -41,8 +41,8 @@
 </nav>
 
 <header class="paper-header">
-  <span class="tag">Reproduce XI–XVIII · Living Stack + Riemann</span>
-  <h1>Reproduce Papers XI–XVIII</h1>
+  <span class="tag">Reproduce XI–XV · Living Stack + Jury</span>
+  <h1>Reproduce Papers XI–XV + Jury Foundation</h1>
   <p class="author">William Ken Ohara Stewart (NagusameCS Independent Research)</p>
   <p class="meta">
     HyperTensor Project · May 2026
@@ -56,10 +56,9 @@
 
 <h2>Scope</h2>
 <p>
-  This guide reproduces the eight papers that form the second half of the HyperTensor volume:
-  the k-manifold living-model stack (Papers XI–XV) and the geometric Riemann framework
-  (Papers XVI–XVIII). Most paths run on a consumer GPU; the four Riemann verification
-  scripts are CPU-only and finish in 15 seconds.
+  This guide reproduces the second half of the HyperTensor volume — the k-manifold
+  living-model stack (Papers XI–XV) — plus the geometric jury foundation. Most paths
+  run on a consumer GPU; the jury theorem checks are CPU-only and finish in minutes.
 </p>
 
 <p>
@@ -78,9 +77,6 @@
     <li><a href="#xiii">Paper XIII — Safe OGD</a></li>
     <li><a href="#xiv">Paper XIV — Snipe</a></li>
     <li><a href="#xv">Paper XV — COG + TEH</a></li>
-    <li><a href="#xvi">Paper XVI — AGT</a></li>
-    <li><a href="#xvii">Paper XVII — ACM</a></li>
-    <li><a href="#xviii">Paper XVIII — Bridge Protocol</a></li>
     <li><a href="#jury">Jury Foundation (auxiliary)</a></li>
     <li><a href="#audit">Cross-cutting audits</a></li>
   </ol>
@@ -92,16 +88,9 @@
   <li>Tier A install: <code>pip install numpy scipy mpmath sympy matplotlib</code></li>
   <li>Tier B install (adds GPU paths): <code>pip install torch transformers safetensors</code></li>
   <li>Tier C install (adds 4-bit ISAGI runtime): <code>pip install bitsandbytes accelerate</code></li>
-  <li>For T3 (7B bilateral, 50K AGT, 10K COG): EC2 g6e.xlarge or equivalent L40S. See
+  <li>For T3 (7B bilateral, 10K COG): EC2 g6e.xlarge or equivalent L40S. See
       <a href="https://github.com/NagusameCS/HyperTensor/blob/main/repro/HARDWARE.md">HARDWARE.md</a>.</li>
 </ul>
-
-<div class="caveat">
-  <strong>Disclaimer (Papers XVI–XVIII).</strong> The Riemann papers are presented as a
-  geometric visualisation of the functional equation's Z<sub>2</sub> symmetry, not as a
-  contribution to analytic number theory. See the explicit disclaimers in each paper's
-  abstract.
-</div>
 
 <!-- ============================================================ XI -->
 <section class="paper-block" id="xi">
@@ -239,96 +228,6 @@ python scripts/close_xv_cog_100.py</code></pre>
 </div>
 </section>
 
-<!-- ============================================================ XVI -->
-<section class="paper-block" id="xvi">
-<h2>Paper XVI — Algebraic Geometric Topology (AGT)</h2>
-
-<table class="spec-table">
-  <tr><td>Hardware</td><td>T1 (2K primes) · T2 (10K) · T3 (50K)</td></tr>
-  <tr><td>Tier</td><td>A</td></tr>
-  <tr><td>Wall-clock</td><td>5 min · 20 min · 22 min (T3)</td></tr>
-  <tr><td>Output</td><td><code>benchmarks/agt_v3_results.json</code> · <code>benchmarks/agt_50k_results.json</code></td></tr>
-</table>
-
-<pre><code class="language-bash">python scripts/agt_10k.py --quick           # 2K primes (T1, 5 min)
-python scripts/agt_10k.py                   # 10K primes (T2, 20 min)
-python scripts/agt_10k.py --scale 50000     # 50K primes (T3, 22 min)
-python scripts/agt_scale_ec2.py             # EC2 wrapper, 50K primes</code></pre>
-
-<div class="verifies">
-  <strong>Verifies.</strong> 100% off-critical detection across 50,000 primes and 1,030
-  zeta zeros. <code>k90 = k95 = 1</code> (1D critical subspace at all scales).
-  <strong>800× separation</strong> between on-critical and off-critical points.
-</div>
-</section>
-
-<!-- ============================================================ XVII -->
-<section class="paper-block" id="xvii">
-<h2>Paper XVII — Analytic Continuation Manifold (ACM)</h2>
-
-<table class="spec-table">
-  <tr><td>Hardware</td><td>T1</td></tr>
-  <tr><td>Tier</td><td>A (numpy + scipy)</td></tr>
-  <tr><td>Wall-clock</td><td>30 s</td></tr>
-  <tr><td>Output</td><td><code>benchmarks/acm_prototype_results.json</code></td></tr>
-</table>
-
-<pre><code class="language-bash">python scripts/acm_prototype.py</code></pre>
-
-<div class="verifies">
-  <strong>Verifies.</strong> Learned involution
-  <code>ι(s) = 1 − s</code> in latent space:
-  <code>ι² ≈ id</code> (error 0.009);
-  critical-line zeros are fixed points (error 0.008);
-  off-critical deviation 0.81.
-  <strong>14/15 off-critical zeros detected, 0/10 false positives.</strong>
-  Faithfulness gap: error 0.009, limit convergence unproven.
-</div>
-</section>
-
-<!-- ============================================================ XVIII -->
-<section class="paper-block" id="xviii">
-<h2>Paper XVIII — Bridge Protocol</h2>
-
-<table class="spec-table">
-  <tr><td>Hardware</td><td>T1</td></tr>
-  <tr><td>Tier</td><td>A</td></tr>
-  <tr><td>Wall-clock</td><td>60 s</td></tr>
-  <tr><td>Output</td><td><code>benchmarks/jury_bridge/</code> · <code>benchmarks/faithfulness_rigorous.json</code></td></tr>
-</table>
-
-<pre><code class="language-bash"># Core proof: D(s) is rank-1
-python scripts/faithfulness_rigorous.py
-
-# 27-test Riemann verification suite (15 s total)
-python scripts/riemann_comprehensive_verify.py
-python scripts/riemann_adversarial_tests.py
-python scripts/riemann_mega_verify.py
-
-# 3,713-point meta-jury
-python scripts/jury_bridge.py
-
-# Full Riemann attack pipeline
-python scripts/close_xvii_xviii_riemann.py</code></pre>
-
-<div class="verifies">
-  <strong>Verifies.</strong> 5-step pipeline (AGT → ACM → Safe OGD → TEH → Contradiction).
-  <strong>105/105 known zeros detected, 0 FP / 0 FN</strong>.
-  Pearson r(D, |σ−0.5|) = <strong>1.0000</strong>.
-  Meta-jury (3,713 points): 100% accuracy.
-  D(s) rank-1: SV<sub>1</sub>=8.94, SV<sub>2..12</sub>=0.000000.
-</div>
-
-<div class="caveat">
-  <strong>Honest reporting.</strong> The jury confidence figure
-  <code>J ≈ 1 − 10<sup>−315</sup></code> treats the 105 known zeros as independent jurors,
-  but they are consequences of the same classical theorem-and-computation pipeline (Hardy
-  1914; Selberg; van de Lune et al.; Platt &amp; Trudgian 2021). Computed in extended
-  precision (mpmath, dps ≥ 400). This is a geometric visualisation of the functional
-  equation's Z<sub>2</sub> symmetry, not a proof-search protocol.
-</div>
-</section>
-
 <!-- ============================================================ JURY -->
 <section class="paper-block" id="jury">
 <h2>Geometric Jury Foundation (auxiliary suite)</h2>
@@ -349,7 +248,6 @@ python scripts/jury_gaps.py             # 7 gap analyses
 python scripts/jury_gtc.py              # GTC acceleration
 python scripts/jury_gtc_extreme.py      # production gates
 python scripts/jury_ugt.py              # UGT zone classification
-python scripts/millennium_jury.py       # P vs NP, BSD, Yang–Mills
 python scripts/jury_ensemble.py         # ensemble regression
 python scripts/jury_solve_all.py        # improved feature engineering</code></pre>
 
@@ -358,7 +256,6 @@ python scripts/jury_solve_all.py        # improved feature engineering</code></p
   unique aggregation rule (8 theorems with full proofs in
   <code>jury_proof.pdf</code>). Cross-domain transfer; jury-solved framework problems
   (GRC k 100%, OTT 81%, OGD α R² = 0.758). 9–7200× ISAGI speedups.
-  Millennium prototypes: P vs NP 99.8%, BSD 33.5%, Yang–Mills 100%.
 </div>
 </section>
 
@@ -394,11 +291,11 @@ python scripts/bench_millennium_wip.py</code></pre>
 
 <h2>What success looks like</h2>
 <p>
-  After running the full T1 path (~30 minutes) you should have <strong>111 passing tests</strong>
-  across the four Riemann suites, the jury foundation, and the bulletproof audit. After
-  the T2 paths (~90 minutes) you have re-derived every per-layer geometric measurement.
-  The remaining T3 results ship pre-computed in <code>benchmarks/</code> and can be
-  verified by inspecting the JSON without re-running.
+  After running the full T1 path (~30 minutes) you should have <strong>85 passing tests</strong>
+  across the jury foundation and the bulletproof audit. After the T2 paths (~90 minutes)
+  you have re-derived every per-layer geometric measurement. The remaining T3 results
+  ship pre-computed in <code>benchmarks/</code> and can be verified by inspecting the
+  JSON without re-running.
 </p>
 
 <p>

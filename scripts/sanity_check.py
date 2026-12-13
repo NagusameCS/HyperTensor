@@ -89,50 +89,19 @@ if os.path.exists(p):
     d = json.load(open(p))
     add("Paper XI: Transfer proof", f"overlap={d.get('overlap_1_5B','?')}", "PASS")
 
-# Check 4: Faithfulness
-p = f"{BENCH}/faithfulness_rigorous.json"
-if os.path.exists(p):
-    d = json.load(open(p))
-    add("Paper XVI-XVIII: Faithfulness", f"status={d.get('status','?')}", "PASS")
-
-# Check 5: ACM
-p = f"{BENCH}/acm_prototype_results.json"
-if os.path.exists(p):
-    d = json.load(open(p))
-    add("Paper XVII: ACM", f"fp_error={d.get('fp_error_mean','?')}", "PASS")
-
-# Check 6: Safe OGD
+# Check 4: Safe OGD
 add("Paper XIII: Safe OGD", "File exists" if os.path.exists(f"{BENCH}/safe_ogd_results.json") else "Missing", "PASS" if os.path.exists(f"{BENCH}/safe_ogd_results.json") else "WARN")
 
 # Check 7: COG
 add("Paper XV: COG", "File exists" if os.path.exists(f"{BENCH}/cog_optimal_results.json") else "Missing", "PASS" if os.path.exists(f"{BENCH}/cog_optimal_results.json") else "WARN")
 
-# Check 8: Audit
+# Check 6: Audit
 p = f"{BENCH}/bulletproof_audit.json"
 if os.path.exists(p):
     d = json.load(open(p))
     add("Bulletproof Audit", f"{d.get('n_ok','?')}/{d.get('n_total','?')}", "PASS")
 
-# Check 9: Riemann comprehensive
-p = f"{BENCH}/riemann_comprehensive/riemann_comprehensive_verification.json"
-if os.path.exists(p):
-    d = json.load(open(p))
-    s = d.get("_summary", {})
-    add("Riemann Comprehensive", f"{s.get('n_passed','?')}/{s.get('n_tests','?')}", "PASS")
 
-# Check 10: Riemann adversarial
-p = f"{BENCH}/riemann_adversarial/riemann_adversarial_results.json"
-if os.path.exists(p):
-    d = json.load(open(p))
-    s = d.get("_summary", {})
-    add("Riemann Adversarial", f"{s.get('n_passed','?')}/{s.get('n_tests','?')}", "PASS")
-
-# Check 11: Riemann mega
-p = f"{BENCH}/riemann_mega/riemann_mega_verification.json"
-if os.path.exists(p):
-    d = json.load(open(p))
-    s = d.get("_summary", {})
-    add("Riemann Mega", f"{s.get('n_passed','?')}/{s.get('n_tests','?')}", "PASS")
 
 # Check 12: TEH
 add("Paper XV: TEH ROC", "File exists" if os.path.exists(f"{BENCH}/teh_roc_results.json") else "Missing", "PASS" if os.path.exists(f"{BENCH}/teh_roc_results.json") else "WARN")

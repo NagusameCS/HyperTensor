@@ -330,12 +330,12 @@ def chat(user_input):
 # -- Test conversation --
 test_turns=[
     "Hello! I'd like to have an intelligent conversation with you. What topics interest you most?",
-    "Tell me about the Riemann Hypothesis --- what is it and why does it matter?",
+    "Explain what a manifold is and why geometry matters for language models.",
     "How does that relate to the distribution of prime numbers?",
     "Let's switch gears. What can you tell me about CRISPR gene editing technology?",
     "What are the ethical implications of being able to edit the human genome?",
     "I'm curious about artificial intelligence now. How do you think AI systems like yourself will evolve in the next decade?",
-    "Can you draw any connections between the Riemann Hypothesis, CRISPR, and the future of AI?",
+    "Can you draw connections between compressed language models, scientific discovery, and the future of AI?",
 ]
 
 for i,user_input in enumerate(test_turns):

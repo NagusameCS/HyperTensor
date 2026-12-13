@@ -21,9 +21,9 @@
 <!--                        .*@@@@@@@@@@@@@@@@@@@@@@@:   universal geometric tensor framework -->
 <!--                        .*@@@@@@@@@@@@@@@@@@@@@@@: -->
 <!--                        .*@@@@@@@@@@@@@@@@@@@@@@@:   Papers I-XXX -->
-<!--                        :#@@@@@@@@@@@@@@@@@@@@@@@*.   15/18 at 100% -->
+<!--                        :#@@@@@@@@@@@@@@@@@@@@@@@*.   15/15 at 100% -->
 <!--                       .*@@@@@@@@@@@@@@@@@@@@@@@@%.   Jury-GTC @ 53x -->
-<!--                      .+@@@@@@@@@@@@@@@@@@@@@@@@@@#:   AGT @ 50K primes -->
+<!--                      .+@@@@@@@@@@@@@@@@@@@@@@@@@@#:   Bilateral UGT 0.9999 -->
 <!--                     -%@@@@@@@@@@@@@@@@@@@@@@@@@@@@*.   External verify 14/14 -->
 <!--                   :*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+.   COG 10K converged -->
 <!--                 .+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*.  Bilateral 1.5B 0.968 -->
@@ -38,7 +38,7 @@
 
 Date: May 4, 2026
 Strategy: Solve Millennium Problems whose solutions feed back into HyperTensor
-Priority: P vs NP → Yang-Mills → BSD → Riemann → Navier-Stokes → Hodge
+Priority: P vs NP → Yang-Mills → BSD → Navier-Stokes → Hodge
 Status: 3 of 6 problems advanced today with v2/v3/v5 scripts
 
 ---
@@ -99,18 +99,6 @@ Closeness: 30% → 55% (L(E,1) prediction strong, rank classification needs bett
 
 ---
 
-## PROBLEM 0: Riemann Hypothesis (AGT/ACM — EXISTING)
-
-| Metric | Value |
-|--------|-------|
-| AGT off-critical detection | 100% at 1619x separation |
-| ACM involution | ι²=id (error 0.009) |
-| Critical subspace | 1D (all zeros on single line) |
-| Faithfulness gap | Z₂ symmetry proof architecture complete |
-| Already feeding back | Algebraic zone encoding → UGT Paper XI |
-
----
-
 ## HYPER TENSOR FEEDBACK LOOP
 
 ```
@@ -145,7 +133,6 @@ Closeness: 30% → 55% (L(E,1) prediction strong, rank classification needs bett
 
 | Problem | Closeness | Status | HyperTensor Impact |
 |---------|-----------|--------|-------------------|
-| Riemann | 82% | Z₂ proof arch complete | ALREADY FEEDING BACK (UGT zones) |
 | Yang-Mills | 65% | m_gap confirmed at all scales | HIGH (UGT gauge stability) |
 | P vs NP | 55% | 140.6° geodesic separation | FOUNDATIONAL (SVD justification) |
 | BSD | 55% | 88.2% L(E,1) from topology | HIGH (ECM reliability bound) |

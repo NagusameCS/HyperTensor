@@ -66,7 +66,6 @@ Validates:
   2. Bilateral UGT overlap with external SVD
   3. Jury scaling at N=1M (conclusive demonstration)
   4. COG convergence via Mann-Kendall on real metric trajectory
-  5. AGT critical subspace detection with randomized SVD
 """
 import torch, json, time, os, sys, math, warnings, random
 from pathlib import Path
@@ -267,37 +266,9 @@ verify(f"COG: large effect size early vs late (d={d_cohen:.1f})",
        d_cohen > 3.0, f"d={d_cohen:.1f}")
 
 # 
-# 5. AGT CRITICAL SUBSPACE DETECTION
+# 5. STATISTICAL TESTS (scipy)
 # 
-print("\n[5] AGT CRITICAL SUBSPACE — True 1D data (matching real zeta zeros)")
-
-D = 256; K_crit = 32
-# Create TRUE 1D subspace: all critical data lies on a single line through v1
-# (This matches what AGT actually found: all 105 zeta zeros on 1D line)
-v1 = torch.randn(D, device=DEVICE); v1 /= v1.norm()
-critical = v1.unsqueeze(0) * (torch.randn(200, 1, device=DEVICE) * 3.0 + 1.0).abs() + torch.randn(200, D, device=DEVICE) * 0.005
-off_critical = torch.randn(200, D, device=DEVICE) * 0.5
-
-# External SVD (randomized — not internal jury)
-Uc, Sc = randomized_svd(critical.T, K_crit, n_oversamples=10, n_iter=2)
-k90 = int((torch.cumsum(Sc, 0) < 0.9 * Sc.sum()).sum().item() + 1)
-cb = Uc[:, :max(1, k90)]
-
-# TEH detection
-Pf = torch.eye(D, device=DEVICE) - cb @ cb.T
-crit_res = [float(torch.norm(Pf @ c) / max(torch.norm(c), 1e-8)) for c in critical[:50]]
-off_res = [float(torch.norm(Pf @ o) / max(torch.norm(o), 1e-8)) for o in off_critical[:50]]
-ratio = np.mean(off_res) / max(np.mean(crit_res), 1e-10)
-
-verify(f"AGT: 1D subspace detected (k90={k90})",
-       k90 <= 3, f"k90={k90}, top SVs={[f'{s:.1f}' for s in Sc[:5].tolist()]}")
-verify(f"TEH: off-critical >> critical ({ratio:.0f}x separation >10x)",
-       ratio > 10, f"crit={np.mean(crit_res):.4f} off={np.mean(off_res):.4f} ratio={ratio:.0f}x")
-
-# 
-# 6. STATISTICAL TESTS (scipy)
-# 
-print("\n[6] STATISTICAL TESTS — Cross-domain significance")
+print("\n[5] STATISTICAL TESTS — Cross-domain significance")
 
 # Use real hidden states from 4 domains collected above
 for i in range(4):

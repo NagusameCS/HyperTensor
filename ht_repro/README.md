@@ -42,13 +42,7 @@ Opens `http://localhost:8765` in your browser — live test runner with streamin
 
 ```bash
 ht-repro setup          # auto-detect environment, install deps
-ht-repro smoke          # 60-second Riemann core math test
 ht-repro list           # show all available tests
-ht-repro summary        # print verified results summary
-```bash
-ht-repro setup          # auto-detect environment, install deps
-ht-repro smoke          # 60-second Riemann core math test
-ht-repro list           # show all 16 available tests
 ht-repro summary        # print verified results summary
 ```
 
@@ -56,11 +50,9 @@ ht-repro summary        # print verified results summary
 
 | Command | Description |
 |---------|-------------|
-| `ht-repro smoke` | 60-second Riemann core math test |
 | `ht-repro all-t1` | All CPU-only tests (~30 min) |
-| `ht-repro paper-N` | Reproduce a specific paper (1–18) |
+| `ht-repro paper-N` | Reproduce a specific paper (1–16) |
 | `ht-repro jury` | All jury theorem verification |
-| `ht-repro riemann` | All Riemann Hypothesis verification |
 | `ht-repro safety` | All safety verification |
 | `ht-repro runtime` | All runtime benchmarks |
 | `ht-repro list` | Show all available tests |
@@ -85,10 +77,7 @@ ht-repro summary        # print verified results summary
 
 | Test | Status |
 |------|--------|
-| Riemann Core Math |  SV1=8.944272, Z₂ EXACT, rank-1 proven |
 | Jury Proof |  8 theorems, 174× speedup |
-| Riemann LMFDB |  54,949 zeros on critical line |
-| AGT v3 |  98% detection, 1392× separation |
 | Safe OGD |  0% forbidden leakage |
 | GTC vs RAG |  30.9 µs/q, 5.96 KB/record |
 | BP/NS Bound |  160/160 trials pass |

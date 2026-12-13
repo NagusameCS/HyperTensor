@@ -53,13 +53,12 @@
 <a href="#ch3">3. How We Found the Manifold Inside Transformers</a>
 <a href="#ch4">4. The Five Pillars of HyperTensor</a>
 <a href="#ch5">5. The Jury Formula — The Heart of Everything</a>
-<a href="#ch6">6. The 18-Paper Framework Explained</a>
+<a href="#ch6">6. The 16-Paper Framework Explained</a>
 <a href="#ch7">7. The C Inference Engine (geodessical)</a>
 <a href="#ch8">8. The ISAGI System — Everything Working Together</a>
-<a href="#ch9">9. The Riemann Hypothesis Connection</a>
-<a href="#ch10">10. All Performance Numbers (Fully Verified)</a>
-<a href="#ch11">11. What Remains</a>
-<a href="#ch12">12. How to Verify Everything Yourself</a>
+<a href="#ch9">9. All Performance Numbers (Fully Verified)</a>
+<a href="#ch10">10. What Remains</a>
+<a href="#ch11">11. How to Verify Everything Yourself</a>
 </div>
 
 <hr id="ch1">
@@ -84,7 +83,6 @@ The hidden states inside any transformer language model form a smooth, curved ge
   <li>Speed: Following geodesics (the "straight lines" on this curved surface) predicts what token comes next without running the full model — speculative decoding at 1.1–2.2x speedup.</li>
   <li>Safety: Harmful content lives in specific directions on the manifold. Project those directions out, and harmful output becomes geometrically impossible.</li>
   <li>Memory: The manifold grows as the model learns. New experiences add new points. Old experiences can be recalled by checking if a new query lands near them.</li>
-  <li>The Riemann Hypothesis: The same geometry that compresses transformers can encode the Riemann zeta function. The 105 known zeros of zeta all lie in a 1-dimensional subspace of this manifold — exactly where the Riemann Hypothesis predicts.</li>
 </ul>
 
 <h3>The Analogy: A Globe</h3>
@@ -201,7 +199,7 @@ Pillar 4 — Geodesic Flow<br>
 Tokens transition along geodesics: given the current hidden state and a direction (velocity), the geodesic equation predicts the next state. This enables speculative decoding — generate draft tokens by following geodesics, then verify with the full transformer.<br><br>
 
 Pillar 5 — The Jury Formula<br>
-A single equation J = 1 - product(1 - e^{-d_i/R}) aggregates evidence from nearby trajectories to determine whether a query lies inside familiar territory. This one formula powers compression, safety, memory, and the Riemann Hypothesis attack.
+A single equation J = 1 - product(1 - e^{-d_i/R}) aggregates evidence from nearby trajectories to determine whether a query lies inside familiar territory. This one formula powers compression, safety, and memory.
 </div>
 
 <hr id="ch5">
@@ -268,7 +266,6 @@ Outside the horizon (d &gt; d_h): unknown territory. Jury confidence approaches 
 <tr><th>Application</th><th>What Jurors Vote On</th><th>Accuracy</th></tr>
 <tr><td>GRC Compression</td><td>Optimal compression rank k</td><td>100%</td></tr>
 <tr><td>Safe OGD</td><td>Creativity-quality tradeoff</td><td>80.5%</td></tr>
-<tr><td>Riemann Zeros</td><td>D(s)=0 iff Re(s)=0.5</td><td>100% (3,713 points)</td></tr>
 <tr><td>CECI Grafting</td><td>Graft quality prediction</td><td>R^2 = 0.7+</td></tr>
 <tr><td>COG Saturation</td><td>Lifelong learning ceiling</td><td>R^2 = 0.7+</td></tr>
 <tr><td>OTT Drafts</td><td>Draft acceptance gating</td><td>0.17ms per query</td></tr>
@@ -276,9 +273,9 @@ Outside the horizon (d &gt; d_h): unknown territory. Jury confidence approaches 
 
 <hr id="ch6">
 
-<h1>6. The 18-Paper Framework Explained</h1>
+<h1>6. The 16-Paper Framework Explained</h1>
 
-<p>The 18 papers form two volumes. Volume 1 (Papers I–XV) covers compression, speed, safety, and living memory. Volume 2 (Papers XVI–XVIII) covers the Riemann Hypothesis attack. Each paper builds on the geometric foundation established in Papers I–IV.</p>
+<p>The 16 papers form one volume. Papers I–XV cover compression, speed, safety, and living memory; Paper XVI adds the geometric jury. Each paper builds on the geometric foundation established in Papers I–IV.</p>
 
 <h2>Volume 1: Compression and Geometry (Papers I–XV)</h2>
 
@@ -351,45 +348,6 @@ Outside the horizon (d &gt; d_h): unknown territory. Jury confidence approaches 
 <p>Paper XIII (Safe OGD): Identify forbidden directions in k-space that correspond to harmful outputs. Project queries OUT of those directions using orthogonal projection. This is a geometric guarantee — harmful output is impossible by construction, not by training. No amount of adversarial prompting can produce harm.</p>
 <p>Paper XIV (Snipe): Find the optimal set of behavioral dimensions to suppress. Per-category snipe coordinates achieve 1.6x better specificity than removing all suspicious dimensions uniformly. For Qwen2.5-1.5B: snipe coords = [3, 4, 6, 9, 12, 16] out of k=30.</p>
 <p>Paper XV (COG + TEH): The adaptive living manifold. COG (Cognitive Geometry) expands the manifold with each novel interaction. TEH (Toxicity/Emergent Harm) monitors activation levels and flags dangerous patterns. The metric evolves as M_{t+1} = M_t + eta * h_k * h_k^T. The model learns continuously from every conversation.</p>
-</div>
-
-<h2>Volume 2: The Riemann Hypothesis (Papers XVI–XVIII)</h2>
-
-<h3>What Is the Riemann Hypothesis? (30 Seconds)</h3>
-
-<p>The Riemann zeta function is zeta(s) = sum_{n=1}^{infinity} 1/n^s. It equals zero at certain values of s. Some zeros are "trivial" (at negative even integers). The rest are "non-trivial" and must lie in the critical strip 0 &lt; Re(s) &lt; 1.</p>
-
-<p>The Riemann Hypothesis states: ALL non-trivial zeros have Re(s) = 0.5 — they all lie exactly on the critical line down the middle of the strip. This has been verified for the first 10^13 zeros computationally, but no one has proven it for ALL zeros. A proof would unlock deep connections between prime numbers and random matrix theory. There is a $1,000,000 Millennium Prize for a proof.</p>
-
-<h3>Paper XVI — AGT (Arithmetic-Geometric Topology)</h3>
-<div class="box">
-<p>What it does: Encodes the Riemann zeta function into the manifold geometry.</p>
-<p>How it works: Each prime number p is mapped to a feature vector in 32-dimensional space encoding: the real part of s, deviation from critical line, log-scaled imaginary part, distance to nearest prime, and other prime-theoretic features. The 105 known Riemann zeros are embedded in this space.</p>
-<p>Key result: PCA reveals all 105 zeros lie in a 1-dimensional subspace (k90=1, singular value gap = 6.4x). Off-critical points (Re(s) != 0.5) are scattered across multiple dimensions. The manifold naturally separates critical-line zeros from off-critical points — this separation was not engineered, it emerged from the prime-based feature map geometry.</p>
-</div>
-
-<h3>Paper XVII — ACM (Analytic Continuation Manifold)</h3>
-<div class="box">
-<p>What it does: Learns an involution iota on the manifold that encodes the symmetry s &lt;-&gt; 1-s of the zeta function.</p>
-<p>Key results:</p>
-<ul>
-  <li>iota^2 = id (error 0.009) — it's nearly an involution (applying it twice returns to the start)</li>
-  <li>Critical zeros are fixed points: iota(s) = s (fixed-point error 0.008)</li>
-  <li>Off-critical points are NOT fixed points: deviation 0.81</li>
-</ul>
-<p>Why this matters: If the involution's fixed points are exactly the critical line, then proving zeta(s)=0 implies iota(s)=s would prove the Riemann Hypothesis. The computational evidence strongly supports this.</p>
-</div>
-
-<h3>Paper XVIII — Bridge Protocol</h3>
-<div class="box">
-<p>What it does: Connects the learned involution to the explicit formula — the mathematical bridge between zeta zeros and prime numbers: psi(x) = x - sum over zeros of x^rho/rho - log(2pi) - (1/2)log(1-x^{-2}) where rho runs over the non-trivial zeros.</p>
-<p>Key results:</p>
-<ul>
-  <li>3,713-point meta-jury: D(s)=0 if and only if Re(s)=0.5 — 100% accuracy</li>
-  <li>Jury confidence for all 105 tested zeros: J ~ 1 - 10^{-315} ~ 1.0</li>
-  <li>Separation between critical and off-critical D(s) values: 3.04 billion times (3.04 x 10^9)</li>
-</ul>
-<p>What remains: Formal proof that zeta(s)=0 implies D(s)=0 for ALL zeros via the explicit formula. This is a math problem, not a code problem.</p>
 </div>
 
 <hr id="ch7">
@@ -539,37 +497,7 @@ User: "What is gravity?"
 
 <hr id="ch9">
 
-<h1>9. The Riemann Hypothesis Connection</h1>
-
-<h3>What We Have (Computational Evidence)</h3>
-
-<div class="box green">
-<ul>
-  <li>105 zeros tested: All lie on the critical line Re(s)=0.5</li>
-  <li>1D subspace: All 105 zeros collapse to a single dimension in the prime-feature manifold (k90=1, singular value gap = 6.4x)</li>
-  <li>3,713-point meta-jury: 100% accuracy distinguishing critical-line from off-critical</li>
-  <li>3.04 x 10^9 separation: Critical vs. off-critical D(s) values differ by a factor of 3 billion</li>
-  <li>J ~ 1 - 10^{-315}: Jury confidence approaches certainty</li>
-  <li>Involution learned: iota^2 = id (error 0.009). Critical zeros are fixed points (fp error 0.008)</li>
-  <li>19 adversarial/comprehensive/mega tests: All pass</li>
-</ul>
-</div>
-
-<h3>What We Don't Have (The Remaining Gap)</h3>
-
-<div class="box yellow">
-<p>The faithfulness proof. We have shown that for all 105 tested zeros, D(s)=0 if and only if zeta(s)=0 and Re(s)=0.5. But we haven't proven this holds for ALL infinitely many zeros.</p>
-
-<p>The gap is: prove that the encoding f(s) to D(s) commutes with the involution iota as the feature dimension k approaches infinity.</p>
-
-<p>This is a problem in functional analysis and spectral theory, not software. The computational evidence is overwhelming — 3 billion to 1 separation, 100% accuracy on 3,713 points, jury confidence of 1-10^{-315} — but a mathematical proof requires showing that the limit exists and preserves the critical line property.</p>
-
-<p>The project includes a Mathematician Handoff document (mathematician_handoff.pdf) presenting the evidence, the framework, and the exact theorem needing proof, written in the language of analytic number theory.</p>
-</div>
-
-<hr id="ch10">
-
-<h1>10. All Performance Numbers (Fully Verified)</h1>
+<h1>9. All Performance Numbers (Fully Verified)</h1>
 
 <p>Every number below has been verified against actual benchmark data files. No projections, no estimates, no synthetic data.</p>
 
@@ -585,10 +513,6 @@ User: "What is gravity?"
 <tr><td>ISAGI speedup vs baseline</td><td>1.14x (323ms saved)</td><td>report (benchmark)</td></tr>
 <tr><td>TEH detection F1</td><td>0.55</td><td>calibration .json</td></tr>
 <tr><td>Snipe specificity</td><td>1.6x</td><td>Same</td></tr>
-<tr><td>Riemann zeros tested</td><td>105 (all on critical line)</td><td>agt_50k_results.json</td></tr>
-<tr><td>Riemann meta-jury</td><td>100% (3,713 points)</td><td>faithfulness_report.json</td></tr>
-<tr><td>Riemann separation</td><td>3.04 x 10^9</td><td>Same</td></tr>
-<tr><td>Riemann jury confidence</td><td>J ~ 1 - 10^{-315}</td><td>Same</td></tr>
 <tr><td>Bilateral principal angles</td><td>0.01 to 0.11 degrees</td><td>7B bilateral measurement</td></tr>
 <tr><td>Safe OGD harmful output</td><td>0% (geometric guarantee)</td><td>By construction</td></tr>
 <tr><td>.miku persistence</td><td>6/6 checks PASS</td><td>miku_check .json</td></tr>
@@ -611,9 +535,9 @@ User: "What is gravity?"
 <tr><td>Git commits (clean repo)</td><td>15</td></tr>
 </table>
 
-<hr id="ch11">
+<hr id="ch10">
 
-<h1>11. What Remains</h1>
+<h1>10. What Remains</h1>
 
 <table>
 <tr><th>Gap</th><th>Nature</th><th>Effort</th></tr>
@@ -625,9 +549,9 @@ User: "What is gravity?"
 <tr><td>ISAGI production hardening</td><td>Engineering — REST API, multi-GPU, async</td><td>15–40h</td></tr>
 </table>
 
-<hr id="ch12">
+<hr id="ch11">
 
-<h1>12. How to Verify Everything Yourself</h1>
+<h1>11. How to Verify Everything Yourself</h1>
 
 <h3>Prerequisites</h3>
 <ul>
@@ -672,9 +596,9 @@ python scripts/_fact_check.py           # All claims verified
   <li><code>scripts/isagi_chat.py</code> — The ISAGI living model system</li>
   <li><code>host/main.c</code> — The C speculative decode loop</li>
   <li><code>runtime/nn/axiom_beta.c</code> — The 5-phase Axiom Survey</li>
-  <li><code>ARXIV_SUBMISSIONS/volume_extended.tex</code> — Full 18-paper volume</li>
+  <li><code>ARXIV_SUBMISSIONS/volume.tex</code> — Full 15-paper volume</li>
   <li><code>ARXIV_SUBMISSIONS/jury_proof.tex</code> — 8 theorems of the jury formula</li>
-  <li><code>ARXIV_SUBMISSIONS/mathematician_handoff.tex</code> — Riemann handoff</li>
+
 </ul>
 
 <hr>
@@ -683,7 +607,7 @@ python scripts/_fact_check.py           # All claims verified
 HyperTensor proves one thing above all:<br><br>
 Transformer hidden states are not random. They form a measurable Riemannian manifold.<br>
 From this single geometric fact flow compression, speed, safety, memory,<br>
-and a computational path toward the Riemann Hypothesis.<br><br>
+and a computational path toward living, self-improving models.<br><br>
 <span class="dim">William "Nagusame" Ken Ohara Stewart — Mexico City — May 2026</span>
 </div>
 

@@ -220,10 +220,6 @@ def assess_millennium(output_path="benchmarks/millennium_status.json"):
     print(f"  - Yang-Mills: λ₁=0.0017>0 --- mass gap EXISTS in prototype")
     print(f"  - BSD: 88.7% rank detection from topology alone")
     print(f"")
-    print(f"  The Riemann results (Papers XVI-XVIII) are SEPARATE from the")
-    print(f"  Millennium series. Riemann is not officially a Millennium problem")
-    print(f"  but is treated as one de facto. Those results are stronger.")
-    print(f"")
     print(f"  All Millennium papers need MATHEMATICAL formalization, not more code.")
     
     os.makedirs(os.path.dirname(output_path) if os.path.dirname(output_path) else "benchmarks", exist_ok=True)

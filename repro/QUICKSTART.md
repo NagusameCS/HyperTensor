@@ -8,7 +8,7 @@ For the full canonical guide see [`../REPRODUCTION.md`](../REPRODUCTION.md). For
 
 ## Path A — CPU-only mathematical verification (15 minutes, no GPU)
 
-Reproduces the **core mathematical claims** of papers XVI–XVIII (D(s) is rank-1, AGT detects critical-line zeros, jury aggregation is universal) plus the entire jury foundation. 27 Riemann tests + ~80 jury tests.
+Reproduces the **geometric jury foundation** (8 theorems, scaling, horizon, ensemble) together with the papers I–XV verification claims.
 
 ```bash
 git clone https://github.com/NagusameCS/HyperTensor.git
@@ -18,25 +18,19 @@ python -m venv .venv
 source .venv/bin/activate                 # Linux/macOS
 pip install numpy scipy mpmath sympy
 
-# Riemann verification (4 scripts, ~15 s)
-python scripts/faithfulness_rigorous.py
-python scripts/riemann_comprehensive_verify.py
-python scripts/riemann_adversarial_tests.py
-python scripts/riemann_mega_verify.py
-
 # Jury foundation (5 scripts, ~3 min)
 python scripts/jury_discovery.py
 python scripts/jury_solver.py
 python scripts/jury_advance.py
-python scripts/jury_bridge.py
 python scripts/jury_gaps.py
+python scripts/jury_final.py
 
 # Papers I–XV audit (~3 min)
 python scripts/bulletproof_audit.py
 python scripts/benchmarks_quick.py
 ```
 
-**Success criterion:** every script prints a `PASS` block. The faithfulness output ends with `SV1=8.94, SV2..SV12=0.000000`.
+**Success criterion:** every script prints a `PASS` block.
 
 ---
 
@@ -93,8 +87,8 @@ See [`REPRODUCE.md`](REPRODUCE.md) for the detailed step-by-step protocol with e
 
 | Path | Hardware | Time | Proves |
 |---|---|---|---|
-| A | CPU | 15 min | Core math (papers XVI–XVIII), jury universality, papers I–XV claims |
+| A | CPU | 15 min | Jury foundation, papers I–XV claims |
 | B | T2 GPU | 1 h | Per-layer geometry, UGT bilateral overlap, native-training ratios |
 | C | T2 GPU + GGUF | 75 min | GRC throughput speedup, deterministic PPL delta |
 
-**Comprehensive coverage** = all three paths = ~2.5 hours from clean checkout. After that you have re-derived every published HyperTensor result that does not require a datacenter GPU. The remaining T3 results (7B bilateral, 50K-prime AGT, 10K-COG) ship pre-computed in `benchmarks/`.
+**Comprehensive coverage** = all three paths = ~2.5 hours from clean checkout. After that you have re-derived every published HyperTensor result that does not require a datacenter GPU. The remaining T3 results (7B bilateral, 10K-COG) ship pre-computed in `benchmarks/`.

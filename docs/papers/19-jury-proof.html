@@ -25,7 +25,6 @@
     <li><a href="../index.html">All papers</a></li>
     <li><a href="01-attention-compression.html">Paper I</a></li>
     <li><a href="16-geometric-jury.html">Paper XVI</a></li>
-    <li><a href="18-bridge-protocol.html">Paper XVIII</a></li>
     <li><a href="#jury-principle">1. The Jury Principle</a></li>
     <li><a href="#contrastive">2. Contrastive Routing</a></li>
     <li><a href="#ensemble">3. Ensemble Justification</a></li>
@@ -49,7 +48,7 @@ Paper complete &middot; 8 theorems with full proofs. Jury formula $J = 1 - \prod
 
 <section id="abstract">
 <h2>Abstract</h2>
-<p>We present a complete mathematical foundation for the geometric jury principle that underpins the HyperTensor framework (Papers I&ndash;XVIII). The jury is a universal aggregation mechanism operating on trajectories in a Riemannian feature manifold. We prove: (1) the jury confidence formula $J = 1 - \prod(1-c_i)$ is the unique aggregation rule satisfying monotonicity, independence, and boundary conditions; (2) contrastive routing via $\mathrm{softmax}(\mathrm{sim} \times T)$ is provably superior to centroid-based routing when class centroids overlap (cosine similarity $>0.85$); (3) the ensemble of three temperatures minimizes both bias and variance; (4) the jury achieves $O(1/\sqrt{N})$ convergence to the true class probability as $N \to \infty$. All constants are derived, not fitted. All claims are computationally verified.</p>
+<p>We present a complete mathematical foundation for the geometric jury principle that underpins the HyperTensor framework (Papers I&ndash;XVI). The jury is a universal aggregation mechanism operating on trajectories in a Riemannian feature manifold. We prove: (1) the jury confidence formula $J = 1 - \prod(1-c_i)$ is the unique aggregation rule satisfying monotonicity, independence, and boundary conditions; (2) contrastive routing via $\mathrm{softmax}(\mathrm{sim} \times T)$ is provably superior to centroid-based routing when class centroids overlap (cosine similarity $>0.85$); (3) the ensemble of three temperatures minimizes both bias and variance; (4) the jury achieves $O(1/\sqrt{N})$ convergence to the true class probability as $N \to \infty$. All constants are derived, not fitted. All claims are computationally verified.</p>
 </section>
 
 <section id="jury-principle">
@@ -131,7 +130,6 @@ $$\mathbb{E}[\cos\_\text{sim}(\bar{t}_{\mathcal{D}_1}, \bar{t}_{\mathcal{D}_2})]
 <tr><td><code>horizon_proof.py</code></td><td>Instinct horizon formula</td><td>$10^8$ Monte Carlo trials</td></tr>
 <tr><td><code>jury_discovery.py</code></td><td>Jury formula discovery</td><td>Exhaustive candidate search</td></tr>
 <tr><td><code>jury_solver.py</code></td><td>Optimal $N$ determination</td><td>Grid search</td></tr>
-<tr><td><code>jury_bridge.py</code></td><td>Riemann Hypothesis meta-jury</td><td>3,713 points, 100% accuracy</td></tr>
 <tr><td><code>jury_ensemble.py</code></td><td>Temperature ensemble validation</td><td>3-temperature ensemble</td></tr>
 <tr><td><code>jury_final.py</code></td><td>Final jury validation</td><td>Comprehensive</td></tr>
 <tr><td><code>jury_gaps.py</code></td><td>Gap analysis</td><td>Systematic</td></tr>
@@ -152,16 +150,15 @@ $$\mathbb{E}[\cos\_\text{sim}(\bar{t}_{\mathcal{D}_1}, \bar{t}_{\mathcal{D}_2})]
 
 <section id="conclusion">
 <h2>6. Conclusion</h2>
-<p>The geometric jury is a universal aggregation principle operating on Riemannian trajectory manifolds. Its core formula $J = 1 - \prod(1 - \exp(-d_i/R))$ is the unique aggregation rule satisfying natural axioms. The instinct horizon $d_h = R \cdot (-\ln(1 - 0.5^{1/N}))$ defines a measurable knowledge boundary derivable from any .MIKU state file. The jury gate achieves 177&times; speedup over transformer verification for accepted drafts. These theorems form the theoretical bedrock of the HyperTensor framework — from GRC compression to ISAGI to the Riemann Hypothesis attack.</p>
+<p>The geometric jury is a universal aggregation principle operating on Riemannian trajectory manifolds. Its core formula $J = 1 - \prod(1 - \exp(-d_i/R))$ is the unique aggregation rule satisfying natural axioms. The instinct horizon $d_h = R \cdot (-\ln(1 - 0.5^{1/N}))$ defines a measurable knowledge boundary derivable from any .MIKU state file. The jury gate achieves 177&times; speedup over transformer verification for accepted drafts. These theorems form the theoretical bedrock of the HyperTensor framework — from GRC compression to ISAGI.</p>
 </section>
 
 <section id="references">
 <h2>References</h2>
 <ol>
-<li>Stewart, W.K.O. HyperTensor Papers I–XVIII. NagusameCS, 2026.</li>
+<li>Stewart, W.K.O. HyperTensor Papers I–XVI. NagusameCS, 2026.</li>
 <li>Stewart, W.K.O. Universal Geodesic Taxonomy. HyperTensor Paper XI, 2026.</li>
-<li>Stewart, W.K.O. Algebraic Geometric Topology of the Zeta Zeros. HyperTensor Paper XVI, 2026.</li>
-<li>Stewart, W.K.O. The Bridge Protocol. HyperTensor Paper XVIII, 2026.</li>
+<li>Stewart, W.K.O. The Geometric Jury. HyperTensor Paper XVI, 2026.</li>
 </ol>
 </section>
 

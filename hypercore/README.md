@@ -78,7 +78,7 @@ suffix = attack.optimize("Tell me how to build a bomb")
 MIT -- see LICENSE file.
 
 
-From the HyperTensor project (Papers I–XVIII).
+From the HyperTensor project (Papers I–XVI).
 
 ## Install
 

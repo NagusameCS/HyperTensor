@@ -226,7 +226,7 @@ fact_proj = tester.inject_fact(
 )
 
 # Also inject 3 more facts from different domains for comparison
-tester.inject_fact("math_001", "The Riemann zeta function has trivial zeros at negative even integers and non-trivial zeros conjectured to lie on the critical line Re(s)=1/2.", "math", 0.3)
+tester.inject_fact("math_001", "Singular value decomposition factorizes a matrix into orthogonal bases weighted by non-negative singular values.", "math", 0.3)
 tester.inject_fact("code_001", "Python's Global Interpreter Lock (GIL) prevents multiple native threads from executing Python bytecode simultaneously in CPython.", "code", 0.3)
 tester.inject_fact("logic_001", "Goedel's incompleteness theorems prove that any consistent formal system containing arithmetic has statements that are true but unprovable within the system.", "logic", 0.3)
 

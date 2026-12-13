@@ -81,8 +81,8 @@ $$H - \bar{H} = U \Sigma V^T$$
 $$\mathcal{L}(B) = -\sum_{i \lt j} \mathrm{cos}(B^T \bar{h}_i, B^T \bar{h}_j) + \lambda \|B^T B - I_k\|_F$$
 <p>After each optimisation step, QR retraction projects the basis back onto the Stiefel manifold: $B \leftarrow Q$ where $Q, R = \mathrm{QR}(B)$.</p>
 
-<h3>1.4 Algebraic Zone Encoding (Riemann-Inspired, May 2026)</h3>
-<p>A key insight from our Riemann Hypothesis research (Papers XVI&ndash;XVIII) transfers directly to UGT: encode invariants explicitly as feature coordinates. Rather than inferring zone membership from the basis projection, we prepend the zone type ID as the first coordinate of the feature vector:</p>
+<h3>1.4 Algebraic Zone Encoding (May 2026)</h3>
+<p>Encode invariants explicitly as feature coordinates. Rather than inferring zone membership from the basis projection, we prepend the zone type ID as the first coordinate of the feature vector:</p>
 $$f_{\mathrm{aug}}(s) = [\, \mathrm{zone\_id},\, h(s) \,] \in \mathbb{R}^{d+1}$$
 <p>This makes zone routing algebraic rather than learned --- the SVD cleanly separates zones by their explicit ID coordinate. The routing accuracy is scale-independent because the zone ID is not inferred from statistics that change with model size.</p>
 
@@ -174,8 +174,7 @@ $$\mathrm{overlap}(B_A, B_B) = \frac{1}{k} \|B_A^T B_B\|_F^2$$
 <h3>7.3 Knowledge Specialisation in Transformers</h3>
 <p>The observation that transformer layers specialise in different types of knowledge has been noted by several groups. Geva et al. (2021) showed that FFN layers act as key-value memories for factual knowledge. Meng et al. (2022) demonstrated localised factual associations editable via rank-one updates. Our zone taxonomy extends this work by showing that specialisation can be detected geometrically --- via the UGT basis projection --- and that the zones form a low-dimensional manifold structure.</p>
 
-<h3>7.4 Relationship to the Riemann Hypothesis Research</h3>
-<p>The algebraic zone encoding technique (Section 1.4) is a direct transfer from our Riemann Hypothesis computational architecture (Papers XVI&ndash;XVIII). There, we proved that encoding $\sigma = \mathrm{Re}(s)$ explicitly as the first feature coordinate makes the $Z_2$ involution $\iota(s) = 1-s$ detectable via SVD with rank exactly 1. The same principle applies here: encoding zone type explicitly makes zone routing algebraic rather than statistical. This cross-pollination between pure mathematics and engineering is a distinctive feature of the HyperTensor program.</p>
+
 
 
 </section>

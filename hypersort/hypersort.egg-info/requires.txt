@@ -1,9 +1,0 @@
-numpy>=1.24.0
-
-[all]
-numpy>=1.24.0
-pytest>=7.0
-
-[dev]
-pytest>=7.0
-pytest-benchmark>=4.0

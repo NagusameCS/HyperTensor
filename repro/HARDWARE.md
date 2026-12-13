@@ -8,7 +8,7 @@ This document gives the detailed hardware spec for the three reproduction tiers 
 
 **Reference:** Ryzen 9 7940HS / 32 GB DDR5-5600 / NVMe SSD / Windows 11 24H2.
 
-**Covers:** Papers I (analysis), V, VI, VII, X (analysis), XIII, XIV (analysis), XV (TEH/COG analysis), XVI, XVII, XVIII, jury foundation.
+**Covers:** Papers I (analysis), V, VI, VII, X (analysis), XIII, XIV (analysis), XV (TEH/COG analysis), XVI, jury foundation.
 
 **Wall-clock for the full T1 suite:** ~30 minutes.
 
@@ -55,7 +55,7 @@ The cross-GPU formula (Paper IX) is `k* = L2_MB × 42.7`:
 
 **Spot pricing (May 2026):** ~$0.85/hr; full T3 suite (~6 h) costs ~$5.
 
-**Covers (T3-only):** Paper IX (cross-GPU re-run), Paper XI (7B bilateral), Paper XII (7B native), Paper XV (10K-interaction COG), Paper XVI (50K-prime AGT). Pre-computed JSON outputs for all T3 results are committed to `benchmarks/` so you can verify without re-running.
+**Covers (T3-only):** Paper IX (cross-GPU re-run), Paper XI (7B bilateral), Paper XII (7B native), Paper XV (10K-interaction COG). Pre-computed JSON outputs for all T3 results are committed to `benchmarks/` so you can verify without re-running.
 
 ## SSH config (recommended for T3)
 

@@ -2,9 +2,9 @@
 
 **Version 4.0 · May 2026 · Zenodo v1 release** · DOI: [10.5281/zenodo.20077378](https://doi.org/10.5281/zenodo.20077378)
 
-This is the canonical, end-to-end reproduction document for every result in every HyperTensor paper (I–XVIII) plus the geometric jury foundation. Each paper section is **self-contained** — you can run any single paper's verification without running anything else.
+This is the canonical, end-to-end reproduction document for every result in every HyperTensor paper (I–XVI) plus the geometric jury foundation. Each paper section is **self-contained** — you can run any single paper's verification without running anything else.
 
-If you only have ten minutes, read [§1 Quick Start](#1-quick-start) and [§14 Verification Suite Summary](#14-verification-suite-summary).
+If you only have ten minutes, read [§1 Quick Start](#1-quick-start) and [§13 Verification Suite Summary](#13-verification-suite-summary).
 
 ---
 
@@ -18,20 +18,19 @@ If you only have ten minutes, read [§1 Quick Start](#1-quick-start) and [§14 V
 6.  [Papers I–V — Empirical Kernel](#6-papers-iv--empirical-kernel)
 7.  [Papers VI–X — Extended Engineering](#7-papers-vix--extended-engineering)
 8.  [Papers XI–XV — Living-Model Stack](#8-papers-xixv--living-model-stack)
-9.  [Papers XVI–XVIII — Riemann Hypothesis Framework](#9-papers-xvixviii--riemann-hypothesis-framework)
-10. [Geometric Jury Foundation (auxiliary suite)](#10-geometric-jury-foundation-auxiliary-suite)
-11. [ISAGI End-to-End Chat](#11-isagi-end-to-end-chat)
-12. [EC2 / L40S Deployment](#12-ec2--l40s-deployment)
-13. [Result File Inventory](#13-result-file-inventory)
-14. [Verification Suite Summary](#14-verification-suite-summary)
-15. [Troubleshooting](#15-troubleshooting)
-16. [Citation](#16-citation)
+9.  [Geometric Jury Foundation (auxiliary suite)](#9-geometric-jury-foundation-auxiliary-suite)
+10. [ISAGI End-to-End Chat](#10-isagi-end-to-end-chat)
+11. [EC2 / L40S Deployment](#11-ec2--l40s-deployment)
+12. [Result File Inventory](#12-result-file-inventory)
+13. [Verification Suite Summary](#13-verification-suite-summary)
+14. [Troubleshooting](#14-troubleshooting)
+15. [Citation](#15-citation)
 
 ---
 
-## 1. Quick Start (60-second smoke test)
+## 1. Quick Start (CPU smoke test)
 
-This runs the four CPU-only Riemann verification suites — 27 tests, no GPU, no model download, ~15 seconds total. If these pass you have a working environment.
+This runs three CPU-only verification suites — jury theorem checks plus a safety invariant — with no GPU and no model download, in about a minute. If these pass you have a working environment.
 
 ```bash
 git clone https://github.com/NagusameCS/HyperTensor.git
@@ -44,13 +43,12 @@ source .venv/bin/activate
 
 pip install numpy scipy mpmath sympy
 
-python scripts/faithfulness_rigorous.py
-python scripts/riemann_comprehensive_verify.py
-python scripts/riemann_adversarial_tests.py
-python scripts/riemann_mega_verify.py
+python scripts/jury_scaling.py
+python scripts/jury_final.py
+python scripts/verify_safe_loss_aczel.py
 ```
 
-**Expected:** every script prints a `PASS` block; the `faithfulness_rigorous.py` output ends with `SV1=8.94, SV2..SV12=0.000000` (D(s) is rank-1). If you see this, your installation reproduces the core mathematical claim of papers XVI–XVIII.
+**Expected:** every script prints a `PASS` block. If you see this, your installation reproduces the jury scaling, jury regression, and zero-leakage safety results.
 
 ---
 
@@ -60,9 +58,9 @@ The reproduction surface spans three tiers. Most results sit in tier 1.
 
 | Tier | Hardware | Papers covered | Wall-clock for full suite |
 |---|---|---|---|
-| **T1 — CPU-only** | Any x86_64 with 16 GB RAM | I (analysis), V, VI, VII, X (analysis), XIII, XIV, XV (TEH/COG analysis), XVI, XVII, XVIII, jury foundation | ~30 minutes |
+| **T1 — CPU-only** | Any x86_64 with 16 GB RAM | I (analysis), V, VI, VII, X (analysis), XIII, XIV, XV (TEH/COG analysis), jury foundation | ~30 minutes |
 | **T2 — Consumer GPU** | RTX 3070+ / 4070+ (8 GB VRAM) + CUDA 12.x | I (throughput), II, III, IV (GTC), VIII, XI (1.5B bilateral), XII (1.5B native), XV (.MIKU runtime), ISAGI 7B (4-bit) | ~90 minutes |
-| **T3 — Datacenter GPU** | EC2 g6e.xlarge (L40S, 48 GB VRAM) or H100 | IX (cross-GPU), XI (7B bilateral), XII (7B native), XV (10K-interaction COG), XVI (50K primes AGT) | ~6 hours |
+| **T3 — Datacenter GPU** | EC2 g6e.xlarge (L40S, 48 GB VRAM) or H100 | IX (cross-GPU), XI (7B bilateral), XII (7B native), XV (10K-interaction COG) | ~6 hours |
 
 A reference T1+T2 host (Ryzen 9 7940HS / RTX 4070 Laptop / 32 GB / Win11) reproduces everything except T3 rows. T3 rows ship pre-computed results in `benchmarks/` so you can verify the JSON without re-running.
 
@@ -103,11 +101,11 @@ python -m pip install --upgrade pip
 
 Install only what you need.
 
-#### Tier A — CPU verification (papers VI, X analysis, XIII, XIV analysis, XV analysis, XVI, XVII, XVIII, jury)
+#### Tier A — CPU verification (papers VI, X analysis, XIII, XIV analysis, XV analysis, jury)
 ```bash
 pip install numpy scipy mpmath sympy matplotlib
 ```
-~50 MB. Sufficient for the 60-second smoke test plus all jury and Riemann scripts.
+~50 MB. Sufficient for the CPU smoke test plus all jury scripts.
 
 #### Tier B — Model analysis (papers I, II, III, IV, V, XI, XII)
 ```bash
@@ -149,9 +147,8 @@ python -c "import bitsandbytes; print('Tier C OK')"
 
 ### 4.1 What is deterministic
 
-- All scripts in `scripts/jury_*.py`, `scripts/riemann_*.py`, `scripts/agt_*.py`, `scripts/acm_*.py`, `scripts/faithfulness_*.py`, `scripts/jury_bridge.py` — seeded with `np.random.seed(0)` or `random.seed(42)`. Results are **bit-exact** across runs on the same Python/NumPy version.
+- All scripts in `scripts/jury_*.py` — seeded with `np.random.seed(0)` or `random.seed(42)`. Results are **bit-exact** across runs on the same Python/NumPy version.
 - Perplexity measurements via `geodessical.exe --ppl-eval` — fully deterministic across runs and GPUs (greedy decode, no sampling).
-- All mpmath-based zeta computations use `mp.dps=400` and are bit-exact.
 
 ### 4.2 What varies across runs
 
@@ -193,9 +190,9 @@ HyperTensor/
 ├── scripts/                  ← All reproduction scripts (~250 files)
 ├── benchmarks/               ← All measurement outputs (JSON / CSV)
 ├── ARXIV_SUBMISSIONS/        ← The papers themselves (CC BY 4.0)
-│   ├── volume_extended.pdf   ← The Volume (Papers I-XVIII)
+│   ├── volume.tex            ← The Volume source (Papers I-XV)
 │   ├── jury_proof.pdf        ← The 8-theorem jury foundation
-│   └── paper-I/ … paper-XVIII/  ← Individual paper sources
+│   └── paper-I/ … paper-XVI/ ← Individual paper sources
 ├── docs/                     ← Web version (https://nagusamecs.github.io/HyperTensor)
 ├── pyproject.toml            ← Python dependencies
 └── build_host.ps1            ← C runtime build (Windows)
@@ -472,54 +469,7 @@ python scripts/cog_10k.py --n 10000       # T3
 
 ---
 
-## 9. Papers XVI–XVIII — Riemann Hypothesis Framework
-
-> These papers are presented as a **geometric visualisation of the functional equation's Z₂ symmetry**, not as a contribution to analytic number theory. See the explicit disclaimers in each paper's abstract.
-
-### Quick verification — all 27 tests in 15 seconds (T1)
-
-```bash
-python scripts/faithfulness_rigorous.py        # 1 test  — D(s) is rank-1
-python scripts/riemann_comprehensive_verify.py  # 9 tests — broad coverage
-python scripts/riemann_adversarial_tests.py     # 10 tests — adversarial probes
-python scripts/riemann_mega_verify.py           # 7 tests — mega-scale
-```
-
-| Script | Tests | What it checks |
-|---|---|---|
-| `faithfulness_rigorous.py` | 1 | D(s) rank-1 via SVD: SV₁=8.94, SV₂..SV₁₂=0.000000 |
-| `riemann_comprehensive_verify.py` | 9 | AGT, ACM, faithfulness, bridge, Monte Carlo, grid search |
-| `riemann_adversarial_tests.py` | 10 | σ-removal, shuffle, noise, random features, 5 encodings, extreme t, SVD stability |
-| `riemann_mega_verify.py` | 7 | Cross-validation with ζ(s), 100K Monte Carlo, dense grid, bootstrap, falsification probe |
-
-### Paper XVI: AGT (Algebraic Geometric Topology)
-
-```bash
-python scripts/agt_10k.py --quick           # T1, 5 min, 2K primes
-python scripts/agt_10k.py                   # T2, 20 min, 10K primes
-python scripts/agt_10k.py --scale 50000     # T3, 22 min, 50K primes
-```
-**Verifies:** 100% off-critical detection, k90 = k95 = 1, **800× separation** at 50K primes.
-
-### Paper XVII: ACM (Analytic Continuation Manifold)
-
-```bash
-python scripts/acm_prototype.py
-# output: benchmarks/acm_prototype_results.json
-```
-**Verifies:** Learned involution ι² ≈ id (error 0.009); critical-line zeros are fixed points (error 0.008); off-critical deviation 0.81. **14/15 off-critical detected, 0/10 false positives**.
-
-### Paper XVIII: Bridge Protocol
-
-```bash
-python scripts/jury_bridge.py                          # 3,713-point meta-jury
-python scripts/close_xvii_xviii_riemann.py             # full pipeline
-```
-**Verifies:** 5-step pipeline (AGT → ACM → Safe OGD → TEH → Contradiction). 105/105 known zeros detected, 0 FP/FN. Pearson r(D, |σ-0.5|) = **1.0000**. Meta-jury: 100% accuracy.
-
----
-
-## 10. Geometric Jury Foundation (auxiliary suite)
+## 9. Geometric Jury Foundation (auxiliary suite)
 
 All scripts T1, ~5 minutes total wall-clock. Pre-computed outputs in `benchmarks/jury_*/`.
 
@@ -527,14 +477,12 @@ All scripts T1, ~5 minutes total wall-clock. Pre-computed outputs in `benchmarks
 python scripts/jury_discovery.py        # 7 discovery experiments
 python scripts/jury_solver.py           # 6 improvement experiments
 python scripts/jury_advance.py          # 5 advance experiments
-python scripts/jury_bridge.py           # 3,713-point meta-jury
 python scripts/jury_open.py             # 5 open problems
 python scripts/jury_final.py            # R² regression
 python scripts/jury_gaps.py             # 7 gap analyses
 python scripts/jury_gtc.py              # GTC acceleration
 python scripts/jury_gtc_extreme.py      # production JuryGTC + verification gates
 python scripts/jury_ugt.py              # UGT zone classification
-python scripts/millennium_jury.py       # P vs NP, BSD, Yang–Mills
 python scripts/jury_ensemble.py         # 3-temperature ensemble regression
 python scripts/jury_solve_all.py        # improved feature engineering
 ```
@@ -544,20 +492,18 @@ python scripts/jury_solve_all.py        # improved feature engineering
 | `jury_discovery.py` | Cross-domain transfer, fusion prediction (7 exp) |
 | `jury_solver.py` | Trunks+Vegeta best fusion (6 exp) |
 | `jury_advance.py` | All-fusion ρ=0.56, ML benchmark (5 exp) |
-| `jury_bridge.py` | D(s)=0 ⇔ Re(s)=0.5, accuracy 100%, r=1.0000 |
 | `jury_open.py` | GRC k 100%, OTT 81%, OGD α=0.197 |
 | `jury_final.py` | OGD R²=0.758, CECI R²=0.327, COG R²=0.397 |
 | `jury_gaps.py` | 5 new solvable gaps found (7 tested) |
 | `jury_gtc.py` | 70–99% comparison savings (5 search methods) |
 | `jury_gtc_extreme.py` | Verified on CPU (N=300–3000) and GPU (L40S) |
 | `jury_ugt.py` | Multi-scale zone separability, cross-model transfer |
-| `millennium_jury.py` | P vs NP 99.8%, BSD 33.5%, Yang–Mills 100% |
 
 **Mathematical proof:** complete 8-theorem foundation in [`ARXIV_SUBMISSIONS/jury_proof.pdf`](ARXIV_SUBMISSIONS/jury_proof.pdf) (12 pages).
 
 ---
 
-## 11. ISAGI End-to-End Chat
+## 10. ISAGI End-to-End Chat
 
 | | |
 |---|---|
@@ -583,7 +529,7 @@ Produces per-layer SVD spectra, optimal k*, UGT zone detection, deployment confi
 
 ---
 
-## 12. EC2 / L40S Deployment
+## 11. EC2 / L40S Deployment
 
 The T3 results were produced on AWS `g6e.xlarge` (1× L40S 48 GB, 4 vCPU, 32 GB RAM, Ubuntu 22.04).
 
@@ -598,7 +544,6 @@ source .venv/bin/activate
 pip install numpy scipy mpmath sympy torch transformers safetensors bitsandbytes accelerate
 
 # Re-runnable T3 jobs:
-python scripts/agt_scale_ec2.py            # AGT @ 50K primes — 22 min
 python scripts/native_7b_final.py          # 7B native training — 4 h
 python scripts/bilateral_7b.py             # 7B bilateral UGT — 90 min
 python scripts/cog_10k.py --n 10000        # 10K-interaction COG — 6 h
@@ -615,7 +560,7 @@ Host hypertensor
 
 ---
 
-## 13. Result File Inventory
+## 12. Result File Inventory
 
 All committed measurement outputs live under `benchmarks/`. Sorted by paper:
 
@@ -639,59 +584,42 @@ benchmarks/
 ├── snipe_specificity_*/                     Paper XIV
 ├── teh_roc/                                 Paper XV (TEH)
 ├── cog_10k_results.json                     Paper XV (COG)
-├── agt_v3_results.json                      Paper XVI (10K primes)
-├── agt_50k_results.json                     Paper XVI (50K primes, EC2)
-├── acm_prototype_results.json               Paper XVII
-├── faithfulness_rigorous.json               Paper XVIII (rank-1 proof)
-├── riemann_comprehensive/                   Paper XVIII (9 tests)
-├── riemann_adversarial/                     Paper XVIII (10 tests)
-├── riemann_mega/                            Paper XVIII (7 tests)
-├── jury_bridge/                             Paper XVIII (meta-jury)
 ├── jury_*/                                  Jury foundation suite
-├── millennium_jury/                         P vs NP, BSD, Yang–Mills
 ├── bulletproof_audit.json                   51-claim audit (papers I–XV)
 └── bulletproof_suite/                       7 I–XV benchmarks
 ```
 
 ---
 
-## 14. Verification Suite Summary
+## 13. Verification Suite Summary
 
 | Suite | Tests | Tier | Wall-clock | Command |
 |---|---|---|---|---|
-| Riemann (core) | 1 | T1 | 1 s | `python scripts/faithfulness_rigorous.py` |
-| Riemann (broad) | 9 | T1 | 5 s | `python scripts/riemann_comprehensive_verify.py` |
-| Riemann (adversarial) | 10 | T1 | 5 s | `python scripts/riemann_adversarial_tests.py` |
-| Riemann (mega) | 7 | T1 | 5 s | `python scripts/riemann_mega_verify.py` |
 | Jury (discovery) | 7 | T1 | 30 s | `python scripts/jury_discovery.py` |
 | Jury (solver) | 6 | T1 | 30 s | `python scripts/jury_solver.py` |
 | Jury (advance) | 5 | T1 | 30 s | `python scripts/jury_advance.py` |
-| Jury (bridge) | 1 | T1 | 60 s | `python scripts/jury_bridge.py` |
 | Jury (gaps) | 7 | T1 | 30 s | `python scripts/jury_gaps.py` |
 | Papers I–XV (audit) | 51 | T1 | 90 s | `python scripts/bulletproof_audit.py` |
 | Papers I–XV (benchmarks) | 7 | T1 | 90 s | `python scripts/benchmarks_quick.py` |
-| **Total** | **111** | T1 | ~5 min | (run all the above) |
+| **Total** | **83** | T1 | ~5 min | (run all the above) |
 
 All listed tests **pass** on the reference environment. Every result is reproducible from clean checkout in under 30 minutes on T1 hardware.
 
 ---
 
-## 15. Troubleshooting
+## 14. Troubleshooting
 
 ### `CUDA out of memory`
 Use `--4bit` flag, switch to a smaller model (1.5B → 0.5B or 135M), or run on T1 path (analysis only). Most verification scripts run CPU-only by design.
 
 ### `ModuleNotFoundError`
-Re-run the appropriate Tier install from §3.3. The most common omission is `mpmath` (needed by every Riemann script).
+Re-run the appropriate Tier install from §3.3.
 
 ### `JSON serialization error: Object of type ndarray is not JSON serializable`
 Older bug, fixed in current scripts via `NpEncoder`. If you hit this, the script needs `cls=NpEncoder` added to its `json.dump` call — please open an issue.
 
-### Slow prime sieve
-The sieve runs once per session and takes ~1 s for 100K primes, ~12 s for 1M. This is expected; results are cached in-memory for subsequent calls within the same Python process.
-
 ### `ssh: connect to host hypertensor` failed
-Check `~/.ssh/config` has the entry from §12. Verify the EC2 instance is `running` in the AWS console and that the security group allows your current IP on port 22.
+Check `~/.ssh/config` has the entry from §11. Verify the EC2 instance is `running` in the AWS console and that the security group allows your current IP on port 22.
 
 ### GRC throughput shows regression instead of speedup
 You forgot the cooldown. Pass `-CooldownSec 30` to every benchmark script. Without it, GPU thermal throttling drops sustained throughput to 50–60% of baseline.
@@ -716,7 +644,7 @@ Apple Silicon does not have CUDA; T2/T3 paths are not supported. T1 paths should
 
 ---
 
-## 16. Citation
+## 15. Citation
 
 If you reproduce or build on this work, please cite the Zenodo deposit:
 

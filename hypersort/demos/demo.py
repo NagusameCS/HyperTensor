@@ -67,7 +67,7 @@ Demonstrates:
   4. Reusable manifold for multiple sort operations
   5. The n²-all-at-once comparison matrix
 
-Based on the HyperTensor Geometric Jury framework (Papers I-XVIII).
+Based on the HyperTensor Geometric Jury framework (Papers I-XVI).
 """
 
 import time
@@ -279,7 +279,7 @@ def demo_the_matrix():
 if __name__ == "__main__":
     print("╔" + "═" * 58 + "╗")
     print("║  HyperSort Demo Suite — O(1) Riemannian Comparison Manifold  ║")
-    print("║  Based on HyperTensor Geometric Jury (Papers I–XVIII)        ║")
+    print("║  Based on HyperTensor Geometric Jury (Papers I–XVI)        ║")
     print("╚" + "═" * 58 + "╝")
 
     demo_basic()

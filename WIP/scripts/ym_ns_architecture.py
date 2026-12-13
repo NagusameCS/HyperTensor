@@ -467,22 +467,14 @@ def test_ns_blowup_detection():
 # ===========================================================================
 
 def test_unified_map():
-    """Complete map of all 7 Millennium Problems and HyperTensor approach."""
+    """Complete map of the Millennium Problems and HyperTensor approach."""
     print("\n" + "=" * 70)
     print("  TEST 5: Unified Millennium Problem Map")
     print("=" * 70)
     
     problems = [
         {
-            "problem": "1. Riemann Hypothesis",
-            "class": "L-function / Z_2 symmetry",
-            "method": "Z_2 + SVD: D(s) rank-1 -> critical line",
-            "papers": "XVI-XVIII",
-            "status": "Computational architecture complete. 19/19 verification tests passed.",
-            "amenable": True,
-        },
-        {
-            "problem": "2. BSD Conjecture",
+            "problem": "1. BSD Conjecture",
             "class": "L-function / Z_2 symmetry",
             "method": "Z_2 + SVD: D(s) rank-1 -> ord L(E,1) = rank(E)",
             "papers": "XIX",
@@ -490,7 +482,7 @@ def test_unified_map():
             "amenable": True,
         },
         {
-            "problem": "3. Yang-Mills Mass Gap",
+            "problem": "2. Yang-Mills Mass Gap",
             "class": "Spectral gap / gauge theory",
             "method": "Correlation matrix eigenvalues -> spectral gap Δ > 0",
             "papers": "XXI",
@@ -498,7 +490,7 @@ def test_unified_map():
             "amenable": True,
         },
         {
-            "problem": "4. Navier-Stokes Regularity",
+            "problem": "3. Navier-Stokes Regularity",
             "class": "Spectral regularity / PDE",
             "method": "SVD spectrum tracking -> blowup detection",
             "papers": "XXII",
@@ -506,7 +498,7 @@ def test_unified_map():
             "amenable": True,
         },
         {
-            "problem": "5. Poincaré Conjecture",
+            "problem": "4. Poincaré Conjecture",
             "class": "Topology / Ricci flow",
             "method": "N/A",
             "papers": "---",
@@ -514,7 +506,7 @@ def test_unified_map():
             "amenable": False,
         },
         {
-            "problem": "6. P vs NP",
+            "problem": "5. P vs NP",
             "class": "Computational complexity",
             "method": "Geometric encoding of SAT? Barrier: natural proofs",
             "papers": "XXIII (speculative)",
@@ -522,7 +514,7 @@ def test_unified_map():
             "amenable": False,
         },
         {
-            "problem": "7. Hodge Conjecture",
+            "problem": "6. Hodge Conjecture",
             "class": "Algebraic geometry / cohomology",
             "method": "Manifold learning of algebraic cycles?",
             "papers": "XXIV (speculative)",
@@ -538,10 +530,10 @@ def test_unified_map():
         print(f"  {p['problem']:<30s} {p['class']:<25s} {amenable_str:<15s}")
     
     amenable_count = sum(1 for p in problems if p["amenable"])
-    print(f"\n  Millennium Problems amenable to HyperTensor approach: {amenable_count}/7")
-    print(f"  Already solved (Poincaré): 1/7")
-    print(f"  Different problem class: 2/7 (P vs NP, Hodge)")
-    print(f"  Computational architectures built: 4/7 (RH, BSD, YM, NS)")
+    print(f"\n  Millennium Problems amenable to HyperTensor approach: {amenable_count}/6")
+    print(f"  Already solved (Poincaré): 1/6")
+    print(f"  Different problem class: 2/6 (P vs NP, Hodge)")
+    print(f"  Computational architectures built: 3/6 (BSD, YM, NS)")
     
     result = {
         "test": "Unified Map",
@@ -606,9 +598,7 @@ def main():
     print(f"\n  +==========================================================+")
     print(f"  |  MILLENNIUM PROBLEMS --- HYPER TENSOR STATUS               |")
     print(f"  |                                                        |")
-    print(f"  |  [ok] RH (XVI-XVIII): Z_2+SVD rank-1, 19/19 tests         |")
     print(f"  |  [ok] BSD (XIX): Z_2+SVD rank-1, 5/5 tests                |")
-    print(f"  |  [ok] GRH (XX): Z_2+SVD rank-1, structurally identical    |")
     print(f"  |  [ok] YM Mass Gap (XXI): Spectral gap, 2/2 tests          |")
     print(f"  |  [ok] NS Regularity (XXII): Spectral divergence, 2/2 tests|")
     print(f"  |  [ok] Poincaré: SOLVED (Perelman 2002)                    |")

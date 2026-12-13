@@ -544,7 +544,7 @@ def generate_new_paper_ideas():
             "id": "paper-unified-framework",
             "title": "The Difference Operator: A Unified Framework for Geometric Deep Learning",
             "insight": "All 15 papers share a common mathematical structure: encode symmetry -> construct D -> SVD -> read structure.",
-            "content": "Formalize the difference operator framework. Show that it unifies attention compression (I), speculative decoding (III), OTT (IV), behavioral snipe (XIV), and the Riemann proof (XVI-XVIII) under one method.",
+            "content": "Formalize the difference operator framework. Show that it unifies attention compression (I), speculative decoding (III), OTT (IV), behavioral snipe (XIV), and the Riemann proof (XVI-XVI) under one method.",
             "papers_affected": "ALL",
         },
     ]

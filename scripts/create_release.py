@@ -112,19 +112,6 @@ print("=" * 70)
 print("HyperTensor Release Packager v1.0")
 print("=" * 70)
 
-# --- Riemann Mega-Verification ---
-riemann_dir = ROOT / 'benchmarks' / 'riemann_mega'
-riemann_json = riemann_dir / 'riemann_mega_verification.json'
-if riemann_json.exists():
-    with open(riemann_json) as f:
-        riemann_data = json.load(f)
-    tests_passed = riemann_data.get('tests_passed', '?')
-    tests_total = riemann_data.get('tests_total', '?')
-    print(f"  Riemann mega-verify: {tests_passed}/{tests_total} tests passed")
-    add_to_manifest('riemann', riemann_json, 'REAL',
-        f'Mega-verification at 100K primes, 205 zeros, 50K grid points: {tests_passed}/{tests_total} passed',
-        'XVI-XVIII')
-
 # --- Five Solutions v4 ---
 solutions_script = ROOT / 'scripts' / 'five_solutions_v4.py'
 if solutions_script.exists():
@@ -146,20 +133,16 @@ if shf_results.exists():
 # --- Jury Proofs ---
 jury_benchmarks = ROOT / 'benchmarks'
 jury_files = [
-    'jury_bridge/faithfulness_report.json',
     'jury_final/results.json',
     'jury_solve_all/results.json',
     'jury_open/results.json',
     'jury_gaps/results.json',
-    'millennium_jury/results.json',
-    'faithfulness_proved.json',
-    'faithfulness_rigorous.json',
 ]
 for jf in jury_files:
     jp = jury_benchmarks / jf
     if jp.exists():
-        add_to_manifest('jury', jp, 'PROOF' if 'proved' in jf else 'REAL',
-            'Jury theorem verification' if 'faithfulness' not in jf else 'Jury faithfulness proof',
+        add_to_manifest('jury', jp, 'REAL',
+            'Jury theorem verification',
             'jury_proof')
 
 # --- Comprehensive Tests ---
@@ -227,8 +210,7 @@ for filename, status, desc, paper in additional:
 key_scripts = [
     'five_solutions_v4.py', 'shf_full_build.py', 'comprehensive_verify.py',
     'comprehensive_test.py', 'rigorous_five_tests.py', 'cog_10k.py',
-    'riemann_mega_verify.py', 'riemann_faithfulness.py',
-    'jury_solve_all.py', 'jury_bridge.py', 'jury_discovery.py',
+    'jury_solve_all.py', 'jury_discovery.py',
     'jury_final.py', 'horizon_proof.py',
     'benchmarks_quick.py', 'bulletproof_audit.py',
 ]
@@ -248,12 +230,9 @@ jury_tex = arxiv_dir / 'jury_proof.tex'
 if jury_tex.exists():
     add_to_manifest('papers', jury_tex, 'PROOF', 'Jury proof — mathematical foundation', 'jury_proof')
 # Volume
-volume_tex = arxiv_dir / 'volume_extended.tex'
+volume_tex = arxiv_dir / 'volume.tex'
 if volume_tex.exists():
-    add_to_manifest('papers', volume_tex, 'REAL', 'Complete extended volume (19 papers merged)', 'ALL')
-volume_pdf = arxiv_dir / 'volume_extended.pdf'
-if volume_pdf.exists():
-    add_to_manifest('papers', volume_pdf, 'REAL', 'Complete extended volume PDF', 'ALL')
+    add_to_manifest('papers', volume_tex, 'REAL', 'Complete volume (Papers I-XV)', 'ALL')
 
 # 
 # CREATE MANIFEST
@@ -344,4 +323,3 @@ if status_counts.get('SYNTHETIC', 0) > 0:
 print(f"\n  To verify integrity:")
 print(f"    python scripts/bulletproof_audit.py")
 print(f"    python scripts/comprehensive_test.py")
-print(f"    python scripts/riemann_mega_verify.py")

@@ -83,7 +83,7 @@ vram = torch.cuda.memory_allocated() / 1e9
 print(f'ISAGI-EC2-READY: VRAM={vram:.1f}GB, d={model.config.hidden_size}, layers={model.config.num_hidden_layers}')
 
 # Quick personality test
-msg = [{'role': 'user', 'content': 'ISAGI, can you solve the Riemann Hypothesis?'}]
+msg = [{'role': 'user', 'content': 'ISAGI, explain how geodesic compression works.'}]
 prompt = tok.apply_chat_template(msg, tokenize=False, add_generation_prompt=True)
 enc = tok(prompt, return_tensors='pt').to('cuda')
 out = model.generate(**enc, max_new_tokens=100, do_sample=True, temperature=0.7)

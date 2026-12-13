@@ -222,7 +222,7 @@ function demoJury() {
 // ======================================================================
 console.log('╔' + '═'.repeat(58) + '╗');
 console.log('║  HyperSort JS Demo — O(1) Riemannian Comparison Manifold  ║');
-console.log('║  HyperTensor Geometric Jury Framework (Papers I–XVIII)    ║');
+console.log('║  HyperTensor Geometric Jury Framework (Papers I–XVI)    ║');
 console.log('╚' + '═'.repeat(58) + '╝');
 
 demoBasic();

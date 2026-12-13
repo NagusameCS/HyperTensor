@@ -91,7 +91,7 @@ prompts = [
     "A transformer uses self-attention to weigh token importance.",
     "Backpropagation computes gradients via the chain rule.",
     "Quantum mechanics describes particles through wave functions.",
-    "The Riemann zeta function encodes prime distribution.",
+    "Low-rank structure encodes the dominant signal in a matrix.",
     "Shakespeare wrote Hamlet, Macbeth, and Romeo and Juliet.",
     "The Renaissance revived classical art and learning.",
     "General relativity describes gravity as spacetime curvature.",

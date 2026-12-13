@@ -33,9 +33,9 @@ structure, and completeness from the HTML versions. The HTML papers include:
 - Bulletproof Benchmarks sections (Papers XI-XV)
 - Updated measurements and verification data
 
-The `volume.tex` and `volume.pdf` files in this directory represent a LaTeX
-compilation of the complete volume with all 15 papers in their current form.
-The HTML volume equivalent is at `docs/papers/volume.html`.
+The `volume.tex` file in this directory represents a LaTeX compilation of the
+complete volume with all 15 papers in their current form. A PDF can be rebuilt
+with `latexmk`; the HTML volume is at `docs/papers/volume.html`.
 
 To update individual LaTeX papers to match the HTML versions, each paper's
 .tex file would need to be rewritten to incorporate the additional sections.

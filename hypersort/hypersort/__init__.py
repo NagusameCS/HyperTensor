@@ -58,7 +58,7 @@
 """
 HyperSort: O(1) Instant Sort via Riemannian Comparison Manifold.
 
-Based on the HyperTensor Geometric Jury framework (Papers I-XVIII).
+Based on the HyperTensor Geometric Jury framework (Papers I-XVI).
 
 Quick start:
     >>> from hypersort import hypersort

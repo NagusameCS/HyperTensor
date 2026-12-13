@@ -66,7 +66,6 @@ for name, path in [
     ('shf', 'benchmarks/shf_full_build/results.json'),
     ('cog', 'benchmarks/cog_10k/results.json'),
     ('rigorous', 'benchmarks/rigorous_verification/results.json'),
-    ('riemann', 'benchmarks/riemann_mega/riemann_mega_verification.json'),
 ]:
     if os.path.exists(path):
         with open(path) as f:
@@ -104,15 +103,6 @@ if 'rigorous' in data:
     shfr = r['tests'].get('shf_geodicity', {})
     if shfr:
         print(f"  SHF (50-step): {shfr.get('reduction_pct')}% vs full 84.7% (200-step) — different training length")
-
-if 'riemann' in data:
-    rm = data['riemann']
-    tests = rm.get('tests', {})
-    n_pass = sum(1 for t in tests.values() if 'PASS' in str(t.get('status', '')))
-    n_total = len(tests)
-    print(f"  Riemann: {n_pass}/{n_total} PASS OK={n_pass == n_total}")
-    if n_pass != n_total:
-        all_ok = False
 
 # Internal math
 print("\n=== INTERNAL MATH ===")

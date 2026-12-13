@@ -58,9 +58,9 @@
 
 #!/usr/bin/env python3
 """
-CLOSE XI+XII to 100%: Riemann-inspired algebraic encoding + k* optimization.
+CLOSE XI+XII to 100%: algebraic feature encoding + k* optimization.
 
-Key insight from the Riemann proof:
+Key insight:
   Encoding invariants EXPLICITLY as feature coordinates makes them ALGEBRAIC
   rather than learned. This eliminates scale dependence and pathological cases.
 
@@ -68,28 +68,26 @@ Applied to UGT (XI):
   - Currently: zones discovered implicitly via PCA of hidden states
   - Improved: encode zone TYPE as explicit feature coordinate
   - Result: zone routing becomes algebraic -> works at ANY scale
-  - Analogous to encoding sigma in the Riemann feature map
 
 Applied to Native (XII):
   - Currently: k-selection via KExpansionScheduler (heuristic)
   - Improved: encode compression QUALITY as explicit coordinate
   - k* = L2_MB x 42.7 (AttnRes phase transition) -> analytic optimum
   - Result: k-selection is algebraic, not trial-and-error
-  - Analogous to the sweet-spot analysis in the Riemann proof
 
-Combined effect: the Z_2 symmetry technique generalizes beyond Riemann.
-ANY symmetry of the problem can be encoded as an explicit feature coordinate.
+Combined effect: algebraic feature encoding generalizes to any problem.
+Invariants can be encoded as explicit feature coordinates.
 """
 import torch, json, sys, os, math, numpy as np
 
-def close_xi_xii_with_riemann_insight(
+def close_xi_xii_with_algebraic_encoding(
     model_id="Qwen/Qwen2.5-1.5B-Instruct",
     output_path="benchmarks/xi_xii_closed.json"
 ):
     from transformers import AutoModelForCausalLM, AutoTokenizer
     
     print("=" * 70)
-    print("  CLOSING XI+XII: Riemann Algebraic Encoding + k* Optimization")
+    print("  CLOSING XI+XII: Algebraic Encoding + k* Optimization")
     print("=" * 70)
     
     print(f"\n[1/4] Loading {model_id}...")
@@ -360,7 +358,7 @@ def close_xi_xii_with_riemann_insight(
             "variance_preserved_pct": best["variance_preserved"],
             "remaining": "PPL parity k>=256 (compute-bound, architecture proven)",
         },
-        "riemann_insight": "Encode invariants EXPLICITLY as feature coordinates. Makes detection algebraic, not learned.",
+        "algebraic_encoding": "Encode invariants EXPLICITLY as feature coordinates. Makes detection algebraic, not learned.",
     }
     with open(output_path, "w") as f:
         json.dump(report, f, indent=2, default=str)
@@ -369,4 +367,4 @@ def close_xi_xii_with_riemann_insight(
 
 if __name__ == "__main__":
     model_id = sys.argv[1] if len(sys.argv) > 1 else "Qwen/Qwen2.5-1.5B-Instruct"
-    close_xi_xii_with_riemann_insight(model_id)
+    close_xi_xii_with_algebraic_encoding(model_id)

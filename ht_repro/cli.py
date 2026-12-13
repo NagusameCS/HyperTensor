@@ -89,14 +89,6 @@ def progress(i, total, name, tier):
 
 # ── Commands ───────────────────────────────────────────────────────
 
-def cmd_smoke():
-    print(bold(blue("\n═══ HyperTensor 60-Second Smoke Test ═══\n")))
-    passed, summary, elapsed, details = run_test("smoke", verbose=True)
-    if passed:
-        print(green("\n SMOKE TEST PASSED — Z₂ symmetry EXACT, rank-1 proven\n"))
-    else:
-        print(red(f"\n FAILED — {summary[:300]}\n"))
-
 def cmd_all(tier="T1"):
     tests = [t["id"] for t in tests_by_tier(tier)]
     if not tests:
@@ -108,7 +100,7 @@ def cmd_all(tier="T1"):
 
 def cmd_paper(paper_id: int):
     paper_map = {1:"I",2:"II",3:"III",4:"IV",5:"V",6:"VI",7:"VII",8:"VIII",9:"IX",10:"X",
-                 11:"XI",12:"XII",13:"XIII",14:"XIV",15:"XV",16:"XVI",17:"XVII",18:"XVIII"}
+                 11:"XI",12:"XII",13:"XIII",14:"XIV",15:"XV",16:"XVI"}
     label = paper_map.get(paper_id, str(paper_id))
     tests = [t["id"] for t in tests_by_paper(label)]
     if not tests:
@@ -137,7 +129,7 @@ def cmd_list():
         tier = {"T1":green("T1 ●"), "T2":yellow("T2 ●"), "T3":red("T3 ●")}[t["tier"]]
         print(f"{t['id']:<28} {tier:<17} {t['paper']:<12} {t['desc']}")
     print(f"\n{bold('Tiers:')}  {green('T1')}=CPU-only  {yellow('T2')}=Consumer GPU  {red('T3')}=Datacenter GPU")
-    print(f"{bold('Quick:')}  ht-repro smoke │ all-t1 │ jury │ riemann │ setup\n")
+    print(f"{bold('Quick:')}  ht-repro all-t1 │ jury │ setup\n")
 
 def cmd_setup():
     print(bold(blue("\n═══ ht-repro Setup Wizard ═══\n")))
@@ -149,12 +141,12 @@ def cmd_setup():
         if tier == "T2":
             print(f"{yellow('Installing T2 dependencies (GPU)...')}")
             install_deps("T2")
-    print(green("\n Setup complete! Run 'ht-repro smoke' to verify.\n"))
+    print(green("\n Setup complete! Run 'ht-repro all-t1' to verify.\n"))
 
 def cmd_status():
     last = last_run()
     if not last:
-        print(yellow("No runs yet. Try: ht-repro smoke"))
+        print(yellow("No runs yet. Try: ht-repro all-t1"))
         return
     print(bold(blue(f"\n═══ Last Run: {last['timestamp']} ═══\n")))
     print(f"  {green(str(last['passed']))} passed  {red(str(last['failed']))} failed  {yellow(str(last['skipped']))} skipped")
@@ -171,10 +163,7 @@ def cmd_summary():
     print(bold(blue("\n═══ HyperTensor Verified Results ═══\n")))
     print("Last verified: 2026-05-13 | Python 3.12 | No GPU\n")
     rows = [
-        ("Core Math", green(""), "SV1=8.944272, Z₂ EXACT, rank-1 proven"),
         ("Jury Proof", green(""), "8 theorems, 174× speedup at 128 jurors"),
-        ("Riemann LMFDB", green(""), "54,949 zeros on critical, TPR=1.0, FPR=0.0"),
-        ("AGT v3", green(""), "98% detection, 1392× separation, k90=k95=1"),
         ("Safe OGD", green(""), "0% forbidden leakage by construction"),
         ("GTC vs RAG", green(""), "30.9 µs/q, 5.96 KB/record"),
         ("BP/NS Bound", green(""), "160/160 trials pass"),
@@ -187,7 +176,7 @@ def cmd_summary():
     print("─" * 70)
     for name, status, result in rows:
         print(f"{name:<20} {status:<6} {result}")
-    print(f"\n{bold('ht-repro smoke | all-t1 | list | setup | dashboard')}\n")
+    print(f"\n{bold('ht-repro all-t1 | list | setup | dashboard')}\n")
 
 def cmd_update():
     print(bold(blue("\n═══ ht-repro Self-Update ═══\n")))
@@ -320,11 +309,9 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 quick start:
-  ht-repro smoke             60-second Riemann core math test
   ht-repro all-t1            all CPU-only tests (~30 min)
   ht-repro paper-1           reproduce Paper I (GRC attention)
   ht-repro jury              all jury theorem verification
-  ht-repro riemann           all Riemann Hypothesis verification
   ht-repro setup             auto-detect environment, install deps
   ht-repro list              show all available tests
   ht-repro status            show last run results
@@ -339,7 +326,6 @@ quick start:
 
     sub = parser.add_subparsers(dest="command", help="Command")
 
-    sub.add_parser("smoke", help="60-second smoke test")
     sub.add_parser("list", help="List all available tests")
     sub.add_parser("status", help="Show last run results")
     sub.add_parser("summary", help="Print verified results summary")
@@ -371,13 +357,11 @@ quick start:
 
     # Aliases
     sub.add_parser("jury", help="All jury tests").set_defaults(group="jury")
-    sub.add_parser("riemann", help="All Riemann tests").set_defaults(group="riemann")
     sub.add_parser("safety", help="All safety tests").set_defaults(group="safety")
     sub.add_parser("runtime", help="All runtime tests").set_defaults(group="runtime")
     sub.add_parser("all-t1", help="All T1 tests").set_defaults(all_tier="T1")
     sub.add_parser("paper-1", help="Paper I").set_defaults(paper=1)
     sub.add_parser("paper-16", help="Paper XVI").set_defaults(paper=16)
-    sub.add_parser("paper-18", help="Paper XVIII").set_defaults(paper=18)
 
     args = parser.parse_args()
 
@@ -386,8 +370,7 @@ quick start:
         return
 
     cmd = args.command
-    if cmd == "smoke": cmd_smoke()
-    elif cmd == "list": cmd_list()
+    if cmd == "list": cmd_list()
     elif cmd == "status": cmd_status()
     elif cmd == "summary": cmd_summary()
     elif cmd == "setup": cmd_setup()

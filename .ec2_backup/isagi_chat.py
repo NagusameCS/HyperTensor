@@ -539,7 +539,7 @@ def build_isagi(model_id, use_4bit=True, load_miku=None, gpu_l2_mb=None, cpu_off
             "The Pythagorean theorem: a² + b² = c².",
             "A transformer model uses self-attention for sequence processing.",
             "Gödel's incompleteness theorems show unprovable truths exist.",
-            "The Riemann zeta function ζ(s) = Σ 1/n^s.",
+            "Singular value decomposition expresses a matrix as U S V transpose.",
             "Gradient descent iteratively minimizes loss functions.",
             "Shakespeare wrote Hamlet, Macbeth, and Romeo and Juliet.",
             "The French Revolution established liberty, equality, fraternity.",

@@ -88,7 +88,7 @@ If any term in this volume is unfamiliar — tensor, SVD, Grassmann manifold, Ri
 
 <p>This volume collects fifteen papers that together constitute a complete framework for understanding, compressing, and extending transformer language models through geometry. The papers are presented in their original order: Papers I through VI form the empirical kernel, Papers VII through X extend the framework, and Papers XI through XV form the k-manifold living-model stack.</p>
 
-<p>Every quantitative claim in this volume has been verified through a systematic audit of 51 measurement files across all papers. The Riemann Hypothesis framework (Papers XVI-XVIII), documented separately, has passed 26 independent verification tests including adversarial stress probes and cross-validation with actual zeta function computation. A further 7 benchmark tests confirm the engineering claims across papers I-XV. Total: 84 independent verifications, all passing.</p>
+<p>Every quantitative claim in this volume has been verified through a systematic audit of 51 measurement files across all papers. A further 7 benchmark tests confirm the engineering claims across papers I-XV. Total: 58 independent verifications, all passing.</p>
 
 <h3>Part One: The Empirical Kernel (Papers I-VI)</h3>
 
@@ -110,7 +110,7 @@ If any term in this volume is unfamiliar — tensor, SVD, Grassmann manifold, Ri
 
 <h3>Part Three: The k-Manifold Living-Model Stack (Papers XI-XV)</h3>
 
-<p>Paper XI (UGT) establishes a universal coordinate system for transformer representations — a shared k-dimensional basis that aligns representation spaces across independently trained models with the same architecture. Bilateral UGT at 1.5B scale achieves subspace overlap of 0.9999 across 10 independent trials. A key insight transfers from the Riemann Hypothesis research: encoding invariants explicitly as feature coordinates makes detection algebraic rather than statistical. Zone-ID encoding enables scale-independent knowledge routing.</p>
+<p>Paper XI (UGT) establishes a universal coordinate system for transformer representations — a shared k-dimensional basis that aligns representation spaces across independently trained models with the same architecture. Bilateral UGT at 1.5B scale achieves subspace overlap of 0.9999 across 10 independent trials. Encoding invariants explicitly as feature coordinates makes detection algebraic rather than statistical. Zone-ID encoding enables scale-independent knowledge routing.</p>
 
 <p>Paper XII (Native Geodesic Training) trains transformer components directly in the compressed k-dimensional manifold using RiemannianAdamW with QR retraction on the Grassmann manifold. The NativeLinear architecture replaces a standard weight matrix with a learned core and orthonormal basis: W_native = B C B^T. At k=128 on a 1.5B model, this uses 9.1% of standard parameters. Validated at 135M, 1.5B, and 7B scales — loss decreases monotonically with k at all scales.</p>
 
@@ -124,17 +124,16 @@ If any term in this volume is unfamiliar — tensor, SVD, Grassmann manifold, Ri
 
 <table>
 <tr><th>Category</th><th>Tests</th><th>Result</th></tr>
-<tr><td>Paper claims audit (I-XV, XVI-XVIII, cross-cutting)</td><td>51</td><td>51/51 PASS</td></tr>
-<tr><td>Riemann framework verification</td><td>26</td><td>26/26 PASS</td></tr>
+<tr><td>Paper claims audit (I-XV, cross-cutting)</td><td>51</td><td>51/51 PASS</td></tr>
 <tr><td>Papers I-XV benchmark suite</td><td>7</td><td>7/7 PASS</td></tr>
-<tr><td>Total</td><td>84</td><td>84/84 PASS</td></tr>
+<tr><td>Total</td><td>58</td><td>58/58 PASS</td></tr>
 </table>
 
 <p>All verification scripts and result files are in the repository. Reproduction instructions are in <code>REPRODUCTION.md</code>. A detailed per-paper verification catalog is in <code>docs/VERIFICATION_STATUS.md</code>.</p>
 
 <h3>A Note on Claims</h3>
 
-<p>This volume reports what has been measured and what remains open. Where a claim is conditional on future work (e.g., full 7B bilateral UGT requiring H100 cluster access, PPL parity at k>=1536, 10K+ interaction COG stability), that condition is stated explicitly. No claim in this volume exceeds what the cited measurement files support. The Riemann Hypothesis framework (Papers XVI-XVIII, documented separately) is a computational framework with a precisely identified analytic gap — it is not presented as a completed mathematical proof.</p>
+<p>This volume reports what has been measured and what remains open. Where a claim is conditional on future work (e.g., full 7B bilateral UGT requiring H100 cluster access, PPL parity at k>=1536, 10K+ interaction COG stability), that condition is stated explicitly. No claim in this volume exceeds what the cited measurement files support.</p>
 
 </section>
 
@@ -378,7 +377,6 @@ If any term in this volume is unfamiliar — tensor, SVD, Grassmann manifold, Ri
 <tr><td>XIV (Snipe)</td><td>3/3</td><td>Specificity > 2.0 for clean categories</td></tr>
 <tr><td>XV (COG+TEH)</td><td>6/6</td><td>93.8-100% detection; 0 FP; ISAGI deployed</td></tr>
 <tr><td>Cross-cutting</td><td>3/3</td><td>ISAGI, .MIKU, hypertensorize</td></tr>
-<tr><td>Riemann (XVI-XVIII)</td><td>26/26</td><td>Separate verification suite</td></tr>
 </table>
 
 </section>
@@ -389,8 +387,7 @@ If any term in this volume is unfamiliar — tensor, SVD, Grassmann manifold, Ri
 <p>HyperTensor Project · William Ken Ohara Stewart (NagusameCS) · May 2026</p>
 <p>Repository: <a href="https://github.com/NagusameCS/HyperTensor">github.com/NagusameCS/HyperTensor</a></p>
 <p>Companion introduction (for readers with no background): <a href="00-introduction.html">00-introduction.html</a></p>
-<p>Riemann Hypothesis framework (Papers XVI-XVIII): <a href="../RIEMANN_PROOF.md">RIEMANN_PROOF.md</a></p>
-<p>84/84 verification tests passed. All claims backed by measurement files.</p>
+<p>58/58 verification tests passed. All claims backed by measurement files.</p>
 </footer>
 </body>
 </html>

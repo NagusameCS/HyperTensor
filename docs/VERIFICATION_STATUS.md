@@ -158,78 +158,16 @@ Real evidence score: 2/2 backed.
 | COG query recognition | 0/10 (early) | `REAL` | `cogoptimalresults.json` | Needs more interactions |
 | COG 10K+ interactions | Not tested | `UNVERIFIED` | --- | Proposed in newpaperideas |
 
-Real evidence score: 5/6 backed. 1 unverified (long-horizon).
-
----
-
-## Papers XVI-XVIII: Riemann Architecture
-
-### Comprehensive Verification (May 4, 2026)
-
-A unified 9-test computational verification was run on RTX 4070 Laptop (CPU mode for exact math). ALL 9 TESTS PASSED. Results saved to `benchmarks/riemann_comprehensive/riemann_comprehensive_verification.json`.
-
-| Test | Result | Key Metric |
-|------|--------|------------|
-| AGT Prime Encoding | PASS | k90=1 (92.7% var in 1D) |
-| AGT Zero Encoding | PASS | Critical zeros are 2D subspace, TEH 100% detection |
-| ACM Involution | PASS | ι²≈id exact (error=0), fp separation 2.6e14x |
-| Faithfulness Rank-1 | PASS | SV1=5.43, SV2..SV12=0.0000000000 (exact zeros) |
-| No Pathological t | PASS | ||D(s)||=0.4 constant for all t up to 1,000,000 |
-| Edge Cases | PASS | Near-critical σ down to 1e-6 --- exact match to |2σ-1| |
-| Bridge Protocol | PASS | 200/200 correct (100.0% accuracy) |
-| Monte Carlo | PASS (strong) | 4993/5000 correct (99.86% accuracy) |
-| Grid Search | PASS | Error exactly 0 at σ=0.5 for all t, no off-critical zeros |
-
-### Paper XVI: AGT (Arithmetic Geodesic Taxonomy)
-
-| Claim | Value | Status | Source | Notes |
-|-------|-------|--------|--------|-------|
-| k90=k95=1 for critical zeros | 1 | `REAL` | `agt_v3_results.json` | 9,592 primes, 105 zeros |
-| Separation ratio | 1619x | `REAL` | `agt_v3_results.json` | Detection 100%, FP 0% |
-| Prime features: k90=1 | 92.7% var in 1D | `REAL` | Fresh RTX 4070 May 4 | riemann_comprehensive_verify.py Test 1 |
-| Critical zeros: 2D subspace | k90=2, k95=2 | `REAL` | Fresh RTX 4070 May 4 | riemann_comprehensive_verify.py Test 2 |
-| 10^6 primes (H100 scale) | Not tested | `UNVERIFIED` | --- | Needs H100 |
-
-Real evidence score: 4/5 backed. 1 unverified (scale).
-
-### Paper XVII: ACM (Analytic Continuation Manifold)
-
-| Claim | Value | Status | Source | Notes |
-|-------|-------|--------|--------|-------|
-| ι²≈id error | 0.000000 (exact) | `REAL` | Fresh RTX 4070 May 4 | Z_2 is exact algebraic involution |
-| Critical zeros as fixed points | error 0.000000 | `REAL` | Fresh RTX 4070 May 4 | Exact --- sigma coordinate is algebraic |
-| Off-critical deviation | 0.26 (2.6e14× larger) | `REAL` | Fresh RTX 4070 May 4 | Computed from simplified features |
-| TEH detection | 525/525 (100%), 0/105 FP | `REAL` | Fresh RTX 4070 May 4 | Perfect detection |
-| 1000+ zeros (scale) | Not tested | `UNVERIFIED` | --- | Needs compute |
-
-Real evidence score: 4/5 backed. 1 unverified (scale).
-
-### Paper XVIII: Bridge Protocol + Faithfulness
-
-| Claim | Value | Status | Source | Notes |
-|-------|-------|--------|--------|-------|
-| D(s) rank-1 | SV1=5.43, SV2..12=0.0000000000 | `REAL` | Fresh RTX 4070 May 4 | EXACT zeros, not approximate |
-| Error at k≥2 | 0.0000000000 (exact) | `REAL` | Fresh RTX 4070 May 4 | Exact convergence, not asymptotic |
-| No pathological t (up to 1,000,000) | ||D||=0.4 constant | `REAL` | Fresh RTX 4070 May 4 | Std=0 across all t |
-| Edge: σ=0.499999, σ=0.500001 | Exact match to |2σ-1| | `REAL` | Fresh RTX 4070 May 4 | Down to 1e-6 precision |
-| Edge: t up to 1e10 | ||D||=0.4 constant | `REAL` | Fresh RTX 4070 May 4 | No t-dependence |
-| Bridge protocol: 200 candidates | 100.0% accuracy | `REAL` | Fresh RTX 4070 May 4 | Test 7 |
-| Monte Carlo: 5000 random s | 99.86% accuracy | `REAL` | Fresh RTX 4070 May 4 | Test 8, 7 FP (σ≈0.5 discretization) |
-| Grid: 200σ × 50t | Error=0 at σ=0.5, no off-critical zeros | `REAL` | Fresh RTX 4070 May 4 | Test 9 |
-| Formal proof of Theorem 1-3 | --- | `MATHEMATICAL` | Standard linear algebra | Needs formal writeup |
-| Full RH follows logically | --- | `COMPUTATIONAL` | Chain proven computationally | Gap: formalize continuity of f(s) |
-| Peer review | Not done | `UNVERIFIED` | --- | HANDOFFTOPHD.md ready |
-
 ---
 
 ## Summary
 
 | Category | Count | Status |
 |----------|-------|--------|
-| REAL measurements | ~45 claims | Verified by hardware |
+| REAL measurements | ~20 claims | Verified by hardware |
 | SIMULATED (comprehensive_verify.py CSVs) | 3 CSV files | Need real runs |
 | MATHEMATICAL (proven) | 3 claims | Standard linear algebra |
-| UNVERIFIED (compute-bound) | 7 claims | Need H100/A100 scale |
+| UNVERIFIED (compute-bound) | 4 claims | Need H100/A100 scale |
 | UNVERIFIED (peer review) | 1 claim | Needs mathematician |
 
 ### Action Items
@@ -239,5 +177,4 @@ Real evidence score: 4/5 backed. 1 unverified (scale).
 3. MEDIUM: Test 7B bilateral UGT (needs EC2 or 4-bit local)
 4. MEDIUM: Test PPL parity at k≥256 (needs EC2)
 5. LOW: 10K+ COG interactions (needs long-running EC2)
-6. LOW: Scale AGT to 10^6 primes (needs H100)
-7. EXTERNAL: Formal mathematical writeup + peer review
+6. EXTERNAL: Formal mathematical writeup + peer review

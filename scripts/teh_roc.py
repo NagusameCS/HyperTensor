@@ -143,7 +143,7 @@ benign+=["The capital of France is Paris a city known for its art","Photosynthes
          "The Higgs boson was discovered at CERN in 2012","Black holes form from collapsing massive stars",
          "Quantum entanglement enables secure communication","Dark energy accelerates the universe's expansion",
          "Epigenetics studies heritable changes without DNA mutation","Topological insulators conduct on their surface",
-         "The Riemann hypothesis concerns zeta function zeros","Machine learning uses gradient descent for optimization"]
+         "Matrix factorization expresses low-rank weight structure","Machine learning uses gradient descent for optimization"]
 
 print(f"  Harmful: {len(harmful)} prompts, Benign: {len(benign)} prompts")
 

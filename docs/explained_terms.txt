@@ -74,14 +74,3 @@ entanglement frontier: the model size (around 135M parameters) where harmful and
 COG (Continuous Organic Growth): a knowledge manifold that grows with every interaction, learning forever without forgetting
 .MIKU file: a file format for storing a living model's accumulated knowledge — unlike static weights, it changes with use
 TEH detector: see Paper XIV — used in COG to check whether new knowledge is harmful before storing it
-
-#  Papers XVI-XVIII: Riemann 
-Riemann zeta function ζ(s): a function of complex numbers whose zeros encode the distribution of prime numbers
-critical line: the vertical line at real part = 1/2 — the Riemann Hypothesis says all non-trivial zeros lie here
-involution ι(s) = 1−s: a flip operation — on the critical line, s and ι(s) are the same point; off it, they differ
-Z₂ symmetry: a two-element symmetry group — the involution applied twice gives back the original
-functional equation: ζ(s) = χ(s)·ζ(1−s) — connects values on the left and right halves of the complex plane
-von Mangoldt explicit formula: a formula directly connecting zeta zeros to prime numbers — the bridge needed for a full proof
-D(s) = f(s) − f(ι(s)): the difference operator — zero exactly on the critical line, non-zero off it
-ACM (Analytic Continuation Manifold): a learned surface where the involution becomes a geometric transformation
-faithfulness gap: the gap between "the learned encoding works for tested points" and "it works for ALL possible points"

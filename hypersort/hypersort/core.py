@@ -60,7 +60,7 @@ HyperSort: O(1) Instant Sort via Riemannian Comparison Manifold
 ===============================================================
 
 Core implementation based on the HyperTensor Geometric Jury framework
-(Papers I-XVIII, volume_extended.tex).
+(Papers I-XVI, volume.tex).
 
 THEORETICAL FOUNDATION:
 A Comparison Manifold M_c is a k-dimensional Riemannian manifold where
@@ -69,7 +69,7 @@ encodes the sorted position of element x. All elements are projected
 onto M_c simultaneously, and their geodesic distances are computed in
 a single parallel step via batch Jacobi propagation.
 
-Key formulas (from volume_extended.tex):
+Key formulas (from volume.tex):
   - Geodesic distance: d(q, t) = arccos(⟨q, t⟩ / (‖q‖·‖t‖))
   - Jury confidence:    J = 1 - ∏(1 - c_i)
   - Single-trial:       c = exp(-d/R)

@@ -75,7 +75,7 @@ Usage:
   ht-repro dashboard          # Generate HTML results dashboard
   ht-repro update             # Self-update to latest version
 
-Based on the HyperTensor Geometric Jury framework (Papers I–XVIII).
+Based on the HyperTensor Geometric Jury framework (Papers I–XVI).
 """
 
 __version__ = "1.1.0"

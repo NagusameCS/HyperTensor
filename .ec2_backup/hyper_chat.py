@@ -124,7 +124,7 @@ CAL_PROMPTS = [
     "In linear algebra, eigenvectors of a matrix are vectors whose direction is unchanged by the transformation.",
     "Bayes theorem relates conditional probabilities: P of A given B equals P of B given A times P of A over P of B.",
     "Godel's incompleteness theorems show that any sufficiently powerful formal system contains unprovable truths.",
-    "The Riemann zeta function zeta of s equals the sum from n equals one to infinity of one over n to the power s.",
+    "A low-rank approximation keeps the largest singular values of a matrix.",
     "In group theory, a group is a set with an associative binary operation, identity element, and inverses.",
     "The Fourier transform decomposes a function into its constituent frequencies as a sum of sinusoids.",
     "Euler's identity e to the power i pi plus one equals zero connects five fundamental mathematical constants.",
