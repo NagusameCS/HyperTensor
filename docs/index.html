@@ -518,10 +518,28 @@ footer a:hover { color: #cccccc; text-decoration-color: #cccccc; }
 .tab-btn .count { color: var(--muted); }
 .tab-blurb { background: #0a0a0a; border-left-color: #444444; }
 
-@media (max-width: 640px) {
-  .hero-stats { gap: 1.6rem; }
-  .nav-links { gap: 0.9rem; }
-  .nav-links a { font-size: 0.7rem; }
+@media (max-width: 720px) {
+  body { overflow-x: hidden; }
+  nav {
+    height: auto; min-height: 56px; padding: 0.7rem 1rem;
+    flex-wrap: wrap; gap: 0.55rem 1rem;
+  }
+  .nav-links { gap: 0.9rem; flex-wrap: wrap; }
+  .nav-links a { font-size: 0.68rem; }
+  #hero { padding: 5rem 1.1rem 3rem; }
+  .hero-title { font-size: clamp(1.9rem, 8vw, 2.4rem); }
+  .hero-tag {
+    white-space: normal; line-height: 1.6; border-radius: 12px;
+    font-size: 0.58rem; padding: 0.35em 0.8em;
+  }
+  .hero-stats { gap: 1.2rem; margin: 1.6rem 0; }
+  .stat-num { font-size: 1.25rem; }
+  .stat-label { font-size: 0.6rem; }
+  main { padding-left: 1rem; padding-right: 1rem; }
+  .thread { padding: 1rem; }
+  .thread-row { flex-direction: column; gap: 0.25rem; }
+  .tabs { flex-wrap: wrap; gap: 0.2rem; }
+  .tab-btn { padding: 0.55rem 0.7rem; font-size: 0.82rem; }
 }
 </style>
 </head>
